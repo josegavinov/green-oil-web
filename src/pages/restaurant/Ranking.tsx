@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Trophy } from 'lucide-react'
 import { useApp } from '@/store/useApp'
 import { buildRanking } from '@/store/selectors'
+import { cityName } from '@/data/cities'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { StatCard } from '@/components/ui/StatCard'
 import { Badge } from '@/components/ui/Badge'
@@ -15,9 +16,10 @@ const MEDALS = ['🥇', '🥈', '🥉']
 export function Ranking() {
   const { accounts, account } = useApp()
 
+  // El ranking es por ciudad: compites con los restaurantes de tu municipio.
   const ranking = useMemo(
-    () => buildRanking(accounts, account?.id),
-    [accounts, account?.id],
+    () => buildRanking(accounts, account?.cityId, account?.id),
+    [accounts, account?.cityId, account?.id],
   )
 
   if (!account) return null
@@ -30,20 +32,22 @@ export function Ranking() {
     <div className={utils.stack}>
       <PageHeader
         title="Ranking"
-        description="Posición de tu restaurante frente al resto del programa."
+        description={`Posición de tu restaurante entre los adheridos en ${cityName(
+          account.cityId,
+        )}.`}
       />
 
       <div className={utils.gridStats}>
         <StatCard
           label="Tu posición"
           value={mine ? `#${mine.position}` : '—'}
-          hint={`de ${ranking.length} restaurantes`}
+          hint={`de ${ranking.length} restaurantes en la ciudad`}
           icon={Trophy}
           tone="amber"
         />
         <StatCard
-          label="Tus puntos"
-          value={formatNumber(account.points)}
+          label="Puntos acumulados"
+          value={formatNumber(account.lifetimePoints)}
           hint={mine ? `Nivel ${mine.level}` : undefined}
           icon={Trophy}
           tone="green"
@@ -60,7 +64,7 @@ export function Ranking() {
       <Card>
         <CardHeader
           title="Tabla general"
-          subtitle="Ordenada por puntos acumulados"
+          subtitle="Ordenada por puntos históricos acumulados"
         />
         <CardBody flush>
           <ol className={styles.list}>

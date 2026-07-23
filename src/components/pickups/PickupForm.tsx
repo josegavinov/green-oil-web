@@ -38,7 +38,7 @@ export function PickupForm({ onDone }: { onDone?: () => void }) {
     }
 
     notify(
-      `Recolección registrada: +${formatNumber(previewPoints)} puntos.`,
+      'Solicitud enviada. El municipio la confirmará y ahí se acreditan tus puntos.',
       'success',
     )
     setLiters('')
@@ -86,7 +86,12 @@ export function PickupForm({ onDone }: { onDone?: () => void }) {
       </div>
 
       <div className={styles.preview}>
-        <span className={styles.previewLabel}>Puntos que obtendrás</span>
+        <div>
+          <span className={styles.previewLabel}>Puntos estimados</span>
+          <p className={styles.previewNote}>
+            Se acreditan al confirmar el peso real
+          </p>
+        </div>
         <span className={styles.previewValue}>
           +{formatNumber(previewPoints)}
         </span>

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { useApp } from '@/store/useApp'
 import { buildCityStats } from '@/store/selectors'
+import { CITIES } from '@/data/cities'
 import { Logo } from '@/components/ui/Logo'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
@@ -29,25 +30,25 @@ const STEPS = [
   },
   {
     title: 'Solicita la recolección',
-    text: 'Indicas cuántos litros de aceite usado tienes. El camión pasa por tu local en la fecha programada.',
+    text: 'Indicas cuántos litros de aceite usado tienes. El camión pasa por tu local y el municipio pesa la entrega.',
   },
   {
     title: 'Acumula y canjea puntos',
-    text: 'Recibes 10 puntos por litro entregado y los canjeas por vouchers, publicidad municipal o certificaciones.',
+    text: 'Al confirmarse el peso recibes 10 puntos por litro. Los canjeas por vouchers, publicidad municipal o certificaciones.',
   },
 ]
 
 const RESTAURANT_BENEFITS = [
   'Retiro gratuito del aceite usado en tu local',
-  '10 puntos por cada litro entregado',
-  'Certificado "Restaurante Verde" del municipio',
-  'Reporte de impacto ambiental descargable',
+  '10 puntos por cada litro recolectado y pesado',
+  'Certificado imprimible por cada nivel alcanzado',
+  'Recompensas exclusivas al subir de nivel',
 ]
 
 const CITY_BENEFITS = [
-  'Padrón centralizado de establecimientos adheridos',
-  'Trazabilidad de cada litro recolectado',
-  'Planificación de rutas y camiones por zona',
+  'Padrón de establecimientos adheridos por ciudad',
+  'Confirmación del peso real de cada entrega',
+  'Control de entrega de las recompensas canjeadas',
   'Indicadores ambientales para rendición de cuentas',
 ]
 
@@ -147,6 +148,10 @@ export function Landing() {
             </div>
 
             <div className={styles.heroStats}>
+              <div>
+                <p className={styles.heroStatValue}>{CITIES.length}</p>
+                <p className={styles.heroStatLabel}>Ciudades</p>
+              </div>
               <div>
                 <p className={styles.heroStatValue}>
                   {formatNumber(stats.restaurants)}

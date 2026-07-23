@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
-import { Search, Trash2, Truck } from 'lucide-react'
+import { Clock, Search, Trash2, Truck } from 'lucide-react'
 import { useApp } from '@/store/useApp'
 import { useToast } from '@/store/useToast'
 import { sortedPickups } from '@/store/selectors'
+import { PICKUP_STATUS_LABEL } from '@/store/app-context'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Field } from '@/components/ui/Field'
@@ -12,7 +13,6 @@ import { DataTable, type Column } from '@/components/ui/DataTable'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { PickupForm } from '@/components/pickups/PickupForm'
 import { PickupStatusBadge } from '@/components/pickups/PickupStatusBadge'
-import { PICKUP_STATUS_LABEL } from '@/store/app-context'
 import { formatDateShort, formatLiters, formatNumber } from '@/lib/format'
 import type { Pickup } from '@/types'
 import utils from '@/styles/utils.module.css'
@@ -32,7 +32,8 @@ export function Pickups() {
       [
         formatDateShort(pickup.date),
         pickup.date,
-        String(pickup.liters),
+        String(pickup.requestedLiters),
+        String(pickup.collectedLiters ?? ''),
         String(pickup.points),
         PICKUP_STATUS_LABEL[pickup.status],
       ]
@@ -45,28 +46,48 @@ export function Pickups() {
   if (!account) return null
 
   const pending = account.pickups.filter((p) => p.status !== 'recolectada')
+  const pendingLiters = pending.reduce((sum, p) => sum + p.requestedLiters, 0)
 
   const handleCancel = (pickup: Pickup) => {
-    cancelPickup(pickup.id)
-    notify(
-      `Solicitud cancelada. Se descontaron ${formatNumber(pickup.points)} puntos.`,
-      'info',
-    )
+    const result = cancelPickup(pickup.id)
+    if (!result.ok) {
+      notify(result.error ?? 'No se pudo cancelar.', 'warning')
+      return
+    }
+    notify('Solicitud cancelada.', 'info')
   }
 
   const columns: Column<Pickup>[] = [
     { key: 'date', header: 'Fecha', render: (row) => formatDateShort(row.date) },
     {
-      key: 'liters',
-      header: 'Litros',
+      key: 'requested',
+      header: 'Declarados',
       numeric: true,
-      render: (row) => formatLiters(row.liters),
+      render: (row) => formatLiters(row.requestedLiters),
+    },
+    {
+      key: 'collected',
+      header: 'Pesados',
+      numeric: true,
+      render: (row) =>
+        row.collectedLiters === null ? (
+          <span style={{ color: 'var(--text-muted)' }}>Por confirmar</span>
+        ) : (
+          <span style={{ color: 'var(--text)', fontWeight: 600 }}>
+            {formatLiters(row.collectedLiters)}
+          </span>
+        ),
     },
     {
       key: 'points',
       header: 'Puntos',
       numeric: true,
-      render: (row) => `+${formatNumber(row.points)}`,
+      render: (row) =>
+        row.points > 0 ? (
+          `+${formatNumber(row.points)}`
+        ) : (
+          <span style={{ color: 'var(--text-muted)' }}>—</span>
+        ),
     },
     {
       key: 'status',
@@ -77,13 +98,12 @@ export function Pickups() {
       key: 'actions',
       header: '',
       render: (row) =>
-        row.status === 'pendiente' ? (
+        row.status === 'pendiente' || row.status === 'programada' ? (
           <Button
             variant="ghost"
             size="sm"
             onClick={() => handleCancel(row)}
             icon={<Trash2 size={15} />}
-            aria-label="Cancelar solicitud"
           >
             Cancelar
           </Button>
@@ -95,28 +115,32 @@ export function Pickups() {
     <div className={utils.stack}>
       <PageHeader
         title="Recolecciones"
-        description="Solicita el retiro de tu aceite usado y sigue el estado de cada entrega."
+        description="Solicita el retiro de tu aceite usado. Los puntos se acreditan cuando el municipio pesa y confirma la entrega."
       />
 
       <div className={utils.gridStats}>
         <StatCard
-          label="Entregas totales"
-          value={formatNumber(account.pickups.length)}
+          label="Entregas confirmadas"
+          value={formatNumber(
+            account.pickups.filter((p) => p.status === 'recolectada').length,
+          )}
+          hint={`${formatLiters(account.liters)} acumulados`}
           icon={Truck}
           tone="green"
         />
         <StatCard
-          label="Litros acumulados"
-          value={formatNumber(account.liters)}
-          icon={Truck}
-          tone="blue"
-        />
-        <StatCard
           label="Solicitudes en curso"
           value={formatNumber(pending.length)}
-          hint="Pendientes, programadas o en ruta"
-          icon={Truck}
+          hint={`${formatLiters(pendingLiters)} declarados, sin confirmar`}
+          icon={Clock}
           tone="amber"
+        />
+        <StatCard
+          label="Puntos acreditados"
+          value={formatNumber(account.lifetimePoints)}
+          hint="Total histórico ganado"
+          icon={Truck}
+          tone="blue"
         />
       </div>
 
@@ -147,9 +171,7 @@ export function Pickups() {
                 <EmptyState
                   icon={Truck}
                   title={
-                    query
-                      ? 'Sin resultados'
-                      : 'Todavía no registras entregas'
+                    query ? 'Sin resultados' : 'Todavía no registras entregas'
                   }
                   description={
                     query
@@ -165,7 +187,7 @@ export function Pickups() {
         <Card>
           <CardHeader
             title="Nueva solicitud"
-            subtitle="10 puntos por cada litro entregado"
+            subtitle="10 puntos por cada litro recolectado"
           />
           <CardBody>
             <PickupForm />

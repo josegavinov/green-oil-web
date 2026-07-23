@@ -1,0 +1,220 @@
+/* ============================================================
+   Lista de niveles / certificados
+   ============================================================ */
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-align: left;
+  width: 100%;
+  transition: border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.earned {
+  cursor: pointer;
+}
+
+.earned:hover {
+  border-color: var(--brand-400);
+  box-shadow: var(--shadow-sm);
+}
+
+.locked {
+  opacity: 0.6;
+}
+
+.medal {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.lockedMedal {
+  background: var(--surface-hover);
+  color: var(--text-muted);
+  border: 1px dashed var(--border-strong);
+}
+
+.level {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   Certificado imprimible
+   ============================================================ */
+
+.sheet {
+  position: relative;
+  padding: var(--space-10) var(--space-8);
+  text-align: center;
+  background: #ffffff;
+  color: var(--gray-900);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+}
+
+/* El certificado se imprime, así que se mantiene claro en ambos temas. */
+.sheet::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 2px solid var(--brand-600);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.sheet::after {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+.sheetInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sheetSeal {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-full);
+  color: #ffffff;
+  margin-bottom: var(--space-2);
+}
+
+.sheetEyebrow {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand-700);
+}
+
+.sheetTitle {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--gray-900);
+}
+
+.sheetAwarded {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+}
+
+.sheetName {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--brand-700);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--brand-100);
+  min-width: 60%;
+}
+
+.sheetBody {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  max-width: 46ch;
+  line-height: 1.7;
+}
+
+.sheetStats {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+  margin-top: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--gray-200);
+  width: 100%;
+}
+
+.sheetStatValue {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--gray-900);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheetStatLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gray-500);
+  font-weight: 600;
+}
+
+.sheetFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  margin-top: var(--space-6);
+  font-size: var(--text-xs);
+  color: var(--gray-500);
+}
+
+.sheetSignature {
+  text-align: center;
+}
+
+.sheetSignatureLine {
+  width: 150px;
+  border-top: 1px solid var(--gray-400);
+  margin-bottom: var(--space-1);
+}
+
+/* ---------- Impresión ---------- */
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .sheet,
+  .sheet * {
+    visibility: visible;
+  }
+
+  .sheet {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

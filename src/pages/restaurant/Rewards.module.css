@@ -70,6 +70,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.rewardLevel {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 .rewardProgress {
   height: 6px;
   background: var(--surface-soft);
@@ -114,4 +120,25 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
+}
+
+.balanceLevel {
+  margin-left: auto;
+  text-align: right;
+}
+
+.balanceLevelValue {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 480px) {
+  .balanceLevel {
+    margin-left: 0;
+    text-align: left;
+  }
+  .balance {
+    flex-wrap: wrap;
+  }
 }

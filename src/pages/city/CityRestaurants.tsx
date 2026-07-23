@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Search, Store } from 'lucide-react'
 import { useApp } from '@/store/useApp'
 import { buildRanking } from '@/store/selectors'
+import { cityName } from '@/data/cities'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { Field } from '@/components/ui/Field'
 import { Badge } from '@/components/ui/Badge'
@@ -13,17 +14,15 @@ import type { RankingEntry } from '@/types'
 import utils from '@/styles/utils.module.css'
 
 export function CityRestaurants() {
-  const { accounts } = useApp()
+  const { accounts, account } = useApp()
   const [query, setQuery] = useState('')
 
   const rows = useMemo(() => {
-    const ranking = buildRanking(accounts)
+    const ranking = buildRanking(accounts, account?.cityId)
     const term = query.trim().toLowerCase()
     if (!term) return ranking
-    return ranking.filter((entry) =>
-      entry.name.toLowerCase().includes(term),
-    )
-  }, [accounts, query])
+    return ranking.filter((entry) => entry.name.toLowerCase().includes(term))
+  }, [accounts, account?.cityId, query])
 
   const columns: Column<RankingEntry>[] = [
     {
@@ -63,7 +62,9 @@ export function CityRestaurants() {
     <div className={utils.stack}>
       <PageHeader
         title="Restaurantes"
-        description="Padrón de establecimientos adheridos al programa."
+        description={`Padrón de establecimientos adheridos al programa en ${cityName(
+          account?.cityId ?? '',
+        )}.`}
       />
 
       <Card>

@@ -44,6 +44,7 @@ const CITY_NAV: NavItem[] = [
   { to: '/municipio', label: 'Panel general', icon: Building2, end: true },
   { to: '/municipio/restaurantes', label: 'Restaurantes', icon: Store },
   { to: '/municipio/recolecciones', label: 'Recolecciones', icon: Truck },
+  { to: '/municipio/recompensas', label: 'Recompensas', icon: Gift },
   { to: '/municipio/rutas', label: 'Rutas', icon: Route },
   { to: '/municipio/mapa', label: 'Mapa', icon: Map },
 ]

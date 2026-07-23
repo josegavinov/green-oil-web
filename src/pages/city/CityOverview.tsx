@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import {
   Droplets,
+  Gift,
   Leaf,
   Route as RouteIcon,
   Sparkles,
@@ -8,50 +9,63 @@ import {
   TreePine,
   Truck,
 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useApp } from '@/store/useApp'
-import { allPickups, buildCityStats, monthlySeries } from '@/store/selectors'
-import { ROUTES, ROUTE_STATUS_LABEL } from '@/data/routes'
+import {
+  allPickups,
+  buildCityStats,
+  monthlySeries,
+  pickupLiters,
+} from '@/store/selectors'
+import { routesOf, ROUTE_STATUS_LABEL } from '@/data/routes'
+import { cityName } from '@/data/cities'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { StatCard } from '@/components/ui/StatCard'
 import { Badge } from '@/components/ui/Badge'
 import { ProgressRing } from '@/components/ui/ProgressRing'
+import { ButtonLink } from '@/components/ui/Button'
 import { DataTable, type Column } from '@/components/ui/DataTable'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { LitersChart } from '@/components/charts/LitersChart'
 import { PickupStatusBadge } from '@/components/pickups/PickupStatusBadge'
-import { formatCo2, formatDateShort, formatLiters, formatNumber } from '@/lib/format'
+import {
+  formatCo2,
+  formatDateShort,
+  formatLiters,
+  formatNumber,
+} from '@/lib/format'
 import type { PickupWithOwner } from '@/store/selectors'
 import utils from '@/styles/utils.module.css'
 
-/** Meta anual del programa, en litros. */
+/** Meta anual del programa, en litros por ciudad. */
 const PROGRAM_GOAL = 5000
 
 export function CityOverview() {
-  const { accounts } = useApp()
+  const { accounts, account } = useApp()
 
   const data = useMemo(() => {
-    const pickups = allPickups(accounts)
+    const cityId = account?.cityId
+    const pickups = allPickups(accounts, cityId)
     return {
-      stats: buildCityStats(accounts),
+      stats: buildCityStats(accounts, cityId),
       series: monthlySeries(pickups),
       recent: pickups.slice(0, 8),
+      routes: cityId ? routesOf(cityId) : [],
     }
-  }, [accounts])
+  }, [accounts, account?.cityId])
+
+  if (!account) return null
 
   const goalPercent = Math.min((data.stats.liters / PROGRAM_GOAL) * 100, 100)
 
   const columns: Column<PickupWithOwner>[] = [
-    {
-      key: 'name',
-      header: 'Restaurante',
-      render: (row) => row.accountName,
-    },
+    { key: 'name', header: 'Restaurante', render: (row) => row.accountName },
     { key: 'date', header: 'Fecha', render: (row) => formatDateShort(row.date) },
     {
       key: 'liters',
       header: 'Litros',
       numeric: true,
-      render: (row) => formatLiters(row.liters),
+      render: (row) => formatLiters(pickupLiters(row)),
     },
     {
       key: 'status',
@@ -63,22 +77,48 @@ export function CityOverview() {
   return (
     <div className={utils.stack}>
       <PageHeader
-        title="Panel general"
+        title={`Panel de ${cityName(account.cityId)}`}
         description="Monitoreo del programa municipal de recolección de aceite vegetal usado."
       />
+
+      {/* Aviso accionable: lo que está esperando una decisión del municipio */}
+      {data.stats.pendingPickups > 0 || data.stats.pendingRedemptions > 0 ? (
+        <Card padded>
+          <div className={utils.row} style={{ justifyContent: 'space-between' }}>
+            <div className={utils.row}>
+              <Truck size={18} aria-hidden />
+              <span style={{ fontSize: 'var(--text-sm)' }}>
+                Tienes{' '}
+                <strong>{formatNumber(data.stats.pendingPickups)}</strong>{' '}
+                recolecciones por confirmar y{' '}
+                <strong>{formatNumber(data.stats.pendingRedemptions)}</strong>{' '}
+                canjes por entregar.
+              </span>
+            </div>
+            <div className={utils.row}>
+              <ButtonLink to="/municipio/recolecciones" size="sm" variant="soft">
+                Ver recolecciones
+              </ButtonLink>
+              <ButtonLink to="/municipio/recompensas" size="sm" variant="soft">
+                Ver canjes
+              </ButtonLink>
+            </div>
+          </div>
+        </Card>
+      ) : null}
 
       <div className={utils.gridStats}>
         <StatCard
           label="Restaurantes adheridos"
           value={formatNumber(data.stats.restaurants)}
-          hint={`${data.stats.activeRestaurants} con entregas registradas`}
+          hint={`${data.stats.activeRestaurants} con entregas confirmadas`}
           icon={Store}
           tone="green"
         />
         <StatCard
           label="Litros recolectados"
           value={formatNumber(data.stats.liters)}
-          hint="Acumulado del programa"
+          hint="Sólo recolecciones confirmadas"
           icon={Droplets}
           tone="blue"
         />
@@ -102,7 +142,7 @@ export function CityOverview() {
         <Card>
           <CardHeader
             title="Recolección mensual"
-            subtitle="Litros consolidados de todos los restaurantes"
+            subtitle="Litros confirmados de todos los restaurantes de la ciudad"
           />
           <CardBody>
             <LitersChart data={data.series} height={310} variant="area" />
@@ -159,10 +199,12 @@ export function CityOverview() {
                   </span>
                 </div>
                 <div className={utils.row}>
-                  <Truck size={17} aria-hidden />
+                  <Gift size={17} aria-hidden />
                   <span style={{ fontSize: 'var(--text-sm)' }}>
-                    <strong>{formatNumber(data.stats.pendingPickups)}</strong>{' '}
-                    recolecciones por atender
+                    <strong>
+                      {formatNumber(data.stats.pendingRedemptions)}
+                    </strong>{' '}
+                    canjes por entregar
                   </span>
                 </div>
               </div>
@@ -175,7 +217,15 @@ export function CityOverview() {
         <Card>
           <CardHeader
             title="Actividad reciente"
-            subtitle="Últimas entregas registradas en el programa"
+            subtitle="Últimas solicitudes registradas en la ciudad"
+            actions={
+              <Link
+                to="/municipio/recolecciones"
+                style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}
+              >
+                Ver todas
+              </Link>
+            }
           />
           <CardBody flush>
             <DataTable
@@ -190,7 +240,7 @@ export function CityOverview() {
           <CardHeader title="Rutas de hoy" />
           <CardBody>
             <div className={utils.stackTight}>
-              {ROUTES.map((route) => (
+              {data.routes.map((route) => (
                 <div
                   key={route.id}
                   style={{
@@ -204,10 +254,7 @@ export function CityOverview() {
                     <RouteIcon size={17} aria-hidden />
                     <div>
                       <p
-                        style={{
-                          fontSize: 'var(--text-sm)',
-                          fontWeight: 600,
-                        }}
+                        style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}
                       >
                         {route.name}
                       </p>

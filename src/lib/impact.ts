@@ -4,9 +4,9 @@
    dashboard.js y municipio.js. Aquí hay una sola versión.
    ============================================================ */
 
-import type { ImpactMetrics, Level } from '@/types'
+import type { Certificate, ImpactMetrics, Level } from '@/types'
 
-/** Puntos otorgados por litro entregado. */
+/** Puntos otorgados por litro efectivamente recolectado. */
 export const POINTS_PER_LITER = 10
 
 /** Factores de conversión ambiental (referencias del programa). */
@@ -27,6 +27,14 @@ export const LEVELS: { level: Level; min: number; color: string }[] = [
   { level: 'Bronce', min: 0, color: '#b45309' },
 ]
 
+/** Niveles de menor a mayor. El índice es el "rango" del nivel. */
+export const LEVELS_ASCENDING: Level[] = [
+  'Bronce',
+  'Plata',
+  'Oro',
+  'Platino',
+]
+
 /** Meta mensual de litros por restaurante. */
 export const MONTHLY_GOAL_LITERS = 100
 
@@ -40,6 +48,21 @@ export function levelForPoints(points: number): Level {
 
 export function levelColor(level: Level): string {
   return LEVELS.find((l) => l.level === level)?.color ?? 'var(--gray-400)'
+}
+
+/** Posición del nivel en la escala (Bronce = 0 … Platino = 3). */
+export function levelRank(level: Level): number {
+  return LEVELS_ASCENDING.indexOf(level)
+}
+
+/** Puntos necesarios para alcanzar un nivel. */
+export function pointsForLevel(level: Level): number {
+  return LEVELS.find((l) => l.level === level)?.min ?? 0
+}
+
+/** true si `level` alcanza o supera a `required`. */
+export function meetsLevel(level: Level, required: Level): boolean {
+  return levelRank(level) >= levelRank(required)
 }
 
 /**
@@ -71,6 +94,23 @@ export function levelProgress(points: number): {
     pointsToNext: Math.max(next.min - points, 0),
     percent: Math.min(Math.max(percent, 0), 100),
   }
+}
+
+/**
+ * Certificados que corresponden a un total de puntos históricos y que
+ * la cuenta todavía no tiene emitidos. Se emiten en orden ascendente.
+ */
+export function pendingCertificates(
+  lifetimePoints: number,
+  existing: Certificate[],
+  date: string,
+): Certificate[] {
+  const reached = levelRank(levelForPoints(lifetimePoints))
+  const owned = new Set(existing.map((c) => c.level))
+
+  return LEVELS_ASCENDING.slice(0, reached + 1)
+    .filter((level) => !owned.has(level))
+    .map((level) => ({ level, date }))
 }
 
 export function impactFor(liters: number): ImpactMetrics {

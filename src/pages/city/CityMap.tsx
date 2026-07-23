@@ -2,7 +2,8 @@ import { useMemo } from 'react'
 import { MapPin, Route as RouteIcon, Store } from 'lucide-react'
 import { useApp } from '@/store/useApp'
 import { restaurantsOf } from '@/store/selectors'
-import { ROUTES } from '@/data/routes'
+import { routesOf } from '@/data/routes'
+import { cityCenter, cityName, findCity } from '@/data/cities'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
 import { StatCard } from '@/components/ui/StatCard'
 import { PageHeader } from '@/components/layout/PageHeader'
@@ -11,16 +12,28 @@ import { formatNumber } from '@/lib/format'
 import utils from '@/styles/utils.module.css'
 
 export function CityMap() {
-  const { accounts } = useApp()
-  const restaurants = useMemo(() => restaurantsOf(accounts), [accounts])
+  const { accounts, account } = useApp()
 
-  const stops = ROUTES.reduce((sum, r) => sum + r.stops, 0)
+  const restaurants = useMemo(
+    () => restaurantsOf(accounts, account?.cityId),
+    [accounts, account?.cityId],
+  )
+  const routes = useMemo(
+    () => (account ? routesOf(account.cityId) : []),
+    [account],
+  )
+
+  if (!account) return null
+
+  const stops = routes.reduce((sum, r) => sum + r.stops, 0)
 
   return (
     <div className={utils.stack}>
       <PageHeader
         title="Mapa de cobertura"
-        description="Distribución geográfica de los restaurantes adheridos y trazado de las rutas de recolección."
+        description={`Distribución de los restaurantes adheridos en ${cityName(
+          account.cityId,
+        )} y trazado de las rutas de recolección.`}
       />
 
       <div className={utils.gridStats}>
@@ -32,7 +45,7 @@ export function CityMap() {
         />
         <StatCard
           label="Rutas trazadas"
-          value={formatNumber(ROUTES.length)}
+          value={formatNumber(routes.length)}
           icon={RouteIcon}
           tone="blue"
         />
@@ -52,8 +65,9 @@ export function CityMap() {
         <CardBody>
           <CollectionMap
             restaurants={restaurants}
-            routes={ROUTES}
-            zoom={12}
+            routes={routes}
+            center={cityCenter(account.cityId)}
+            zoom={findCity(account.cityId)?.zoom ?? 12}
             height={520}
           />
         </CardBody>

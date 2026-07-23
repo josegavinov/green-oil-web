@@ -47,6 +47,9 @@ const CityRestaurants = lazy(() =>
 const CityPickups = lazy(() =>
   import('@/pages/city/CityPickups').then((m) => ({ default: m.CityPickups })),
 )
+const CityRewards = lazy(() =>
+  import('@/pages/city/CityRewards').then((m) => ({ default: m.CityRewards })),
+)
 const CityRoutes = lazy(() =>
   import('@/pages/city/CityRoutes').then((m) => ({ default: m.CityRoutes })),
 )
@@ -94,6 +97,7 @@ export function App() {
             <Route index element={<CityOverview />} />
             <Route path="restaurantes" element={<CityRestaurants />} />
             <Route path="recolecciones" element={<CityPickups />} />
+            <Route path="recompensas" element={<CityRewards />} />
             <Route path="rutas" element={<CityRoutes />} />
             <Route path="mapa" element={<CityMap />} />
           </Route>

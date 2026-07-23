@@ -8,11 +8,16 @@ import {
   removeStorage,
   writeStorage,
 } from '@/lib/storage'
-import { pointsForLiters } from '@/lib/impact'
-import { buildSeedAccounts, SEED_VERSION } from '@/data/seed'
-import { DEMO_CREDENTIALS } from '@/data/seed'
+import {
+  levelForPoints,
+  meetsLevel,
+  pendingCertificates,
+  pointsForLiters,
+} from '@/lib/impact'
+import { todayIso } from '@/lib/format'
+import { buildSeedAccounts, DEMO_CREDENTIALS, SEED_VERSION } from '@/data/seed'
 import { findReward } from '@/data/rewards'
-import { CITY_CENTER } from '@/data/routes'
+import { cityCenter, DEFAULT_CITY_ID } from '@/data/cities'
 import {
   AppContext,
   PICKUP_FLOW,
@@ -68,12 +73,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   /** Aplica un cambio sobre una cuenta concreta. */
   const patchAccount = useCallback(
     (id: string, update: (current: Account) => Account) => {
-      setAccounts((prev) =>
-        prev.map((a) => (a.id === id ? update(a) : a)),
-      )
+      setAccounts((prev) => prev.map((a) => (a.id === id ? update(a) : a)))
     },
     [],
   )
+
+  /* ==========================================================
+     Sesión
+     ========================================================== */
 
   const register = useCallback(
     (input: RegisterInput): ActionResult => {
@@ -83,23 +90,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return { ok: false, error: 'Ya existe una cuenta con ese correo.' }
       }
 
-      // Dispersión determinista alrededor del centro para el mapa.
+      const cityId = input.cityId || DEFAULT_CITY_ID
+      const [lat, lng] = cityCenter(cityId)
+      // Dispersión alrededor del centro de su ciudad, para el mapa.
       const spread = 0.05
+
       const newAccount: Account = {
         id: createId('acc'),
         role: input.role,
+        cityId,
         name: input.name.trim(),
         email,
         password: input.password,
         phone: input.phone.trim(),
         address: input.address.trim(),
-        lat: CITY_CENTER[0] + (Math.random() - 0.5) * spread,
-        lng: CITY_CENTER[1] + (Math.random() - 0.5) * spread,
+        lat: lat + (Math.random() - 0.5) * spread,
+        lng: lng + (Math.random() - 0.5) * spread,
         createdAt: new Date().toISOString(),
         liters: 0,
         points: 0,
+        lifetimePoints: 0,
         pickups: [],
         redemptions: [],
+        // Bronce se entrega al ingresar al programa.
+        certificates:
+          input.role === 'restaurant'
+            ? [{ level: 'Bronce', date: todayIso() }]
+            : [],
         isDemo: false,
       }
 
@@ -119,10 +136,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       )
 
       if (!target) {
-        return {
-          ok: false,
-          error: 'No encontramos una cuenta con ese correo.',
-        }
+        return { ok: false, error: 'No encontramos una cuenta con ese correo.' }
       }
       if (target.password !== password) {
         return { ok: false, error: 'La contraseña no coincide.' }
@@ -154,9 +168,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const taken = accounts.some(
           (a) => a.id !== account.id && normalizeEmail(a.email) === email,
         )
-        if (taken) {
-          return { ok: false, error: 'Ese correo ya está en uso.' }
-        }
+        if (taken) return { ok: false, error: 'Ese correo ya está en uso.' }
       }
 
       patchAccount(account.id, (current) => ({ ...current, ...patch }))
@@ -164,6 +176,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     },
     [account, accounts, patchAccount],
   )
+
+  /* ==========================================================
+     Recolecciones
+     ========================================================== */
 
   const requestPickup = useCallback(
     ({ liters, date }: { liters: number; date: string }): ActionResult => {
@@ -175,20 +191,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return { ok: false, error: 'El máximo por solicitud es 2.000 litros.' }
       }
 
-      const points = pointsForLiters(liters)
-
       patchAccount(account.id, (current) => ({
         ...current,
-        liters: current.liters + liters,
-        points: current.points + points,
+        // Ni litros ni puntos se tocan: eso ocurre al confirmar.
         pickups: [
           ...current.pickups,
           {
             id: createId('pk'),
             date,
-            liters,
-            points,
+            requestedLiters: liters,
+            collectedLiters: null,
+            points: 0,
             status: 'pendiente',
+            collectedAt: null,
           },
         ],
       }))
@@ -205,30 +220,103 @@ export function AppProvider({ children }: { children: ReactNode }) {
         pickups: current.pickups.map((p) => {
           if (p.id !== pickupId) return p
           const next = PICKUP_FLOW[PICKUP_FLOW.indexOf(p.status) + 1]
-          return next ? { ...p, status: next } : p
+          // El salto a "recolectada" exige confirmPickup: nunca se hace aquí.
+          if (!next || next === 'recolectada') return p
+          return { ...p, status: next }
         }),
       }))
     },
     [patchAccount],
   )
 
+  const confirmPickup = useCallback(
+    (
+      accountId: string,
+      pickupId: string,
+      collectedLiters: number,
+    ): ActionResult => {
+      if (!Number.isFinite(collectedLiters) || collectedLiters <= 0) {
+        return { ok: false, error: 'Ingresa los litros pesados.' }
+      }
+      if (collectedLiters > 2000) {
+        return { ok: false, error: 'El máximo por recolección es 2.000 litros.' }
+      }
+
+      const target = accounts.find((a) => a.id === accountId)
+      const pickup = target?.pickups.find((p) => p.id === pickupId)
+
+      if (!target || !pickup) {
+        return { ok: false, error: 'No encontramos esa solicitud.' }
+      }
+      if (pickup.status === 'recolectada') {
+        return { ok: false, error: 'Esa recolección ya fue confirmada.' }
+      }
+
+      const earned = pointsForLiters(collectedLiters)
+      const today = todayIso()
+
+      patchAccount(accountId, (current) => {
+        const lifetimePoints = current.lifetimePoints + earned
+        return {
+          ...current,
+          liters: current.liters + collectedLiters,
+          points: current.points + earned,
+          lifetimePoints,
+          // Certificados nuevos si esta entrega hizo subir de nivel.
+          certificates: [
+            ...current.certificates,
+            ...pendingCertificates(lifetimePoints, current.certificates, today),
+          ],
+          pickups: current.pickups.map((p) =>
+            p.id === pickupId
+              ? {
+                  ...p,
+                  collectedLiters,
+                  points: earned,
+                  status: 'recolectada' as const,
+                  collectedAt: today,
+                }
+              : p,
+          ),
+        }
+      })
+
+      return { ok: true }
+    },
+    [accounts, patchAccount],
+  )
+
   const cancelPickup = useCallback(
-    (pickupId: string) => {
-      if (!account) return
+    (pickupId: string): ActionResult => {
+      if (!account) return { ok: false, error: 'No hay sesión activa.' }
 
       const target = account.pickups.find((p) => p.id === pickupId)
-      if (!target) return
+      if (!target) return { ok: false, error: 'No encontramos esa solicitud.' }
 
+      // Una vez que el camión salió, cancelar deja al conductor con una
+      // parada fantasma: a partir de "en ruta" el retiro lo maneja el municipio.
+      if (target.status === 'en_ruta' || target.status === 'recolectada') {
+        return {
+          ok: false,
+          error:
+            'La recolección ya está en ruta. Comunícate con el municipio para anularla.',
+        }
+      }
+
+      // Como los puntos aún no se acreditaron, no hay nada que revertir.
       patchAccount(account.id, (current) => ({
         ...current,
-        // Al cancelar se revierten los litros y puntos que otorgó.
-        liters: Math.max(current.liters - target.liters, 0),
-        points: Math.max(current.points - target.points, 0),
         pickups: current.pickups.filter((p) => p.id !== pickupId),
       }))
+
+      return { ok: true }
     },
     [account, patchAccount],
   )
+
+  /* ==========================================================
+     Recompensas
+     ========================================================== */
 
   const redeem = useCallback(
     (rewardId: string): ActionResult => {
@@ -236,6 +324,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
       const reward = findReward(rewardId)
       if (!reward) return { ok: false, error: 'Recompensa no disponible.' }
+
+      // El nivel se calcula sobre los puntos históricos: canjear no degrada.
+      const level = levelForPoints(account.lifetimePoints)
+      if (!meetsLevel(level, reward.minLevel)) {
+        return {
+          ok: false,
+          error: `Necesitas nivel ${reward.minLevel} para canjear esta recompensa.`,
+        }
+      }
 
       if (account.points < reward.cost) {
         const missing = reward.cost - account.points
@@ -252,10 +349,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
           ...current.redemptions,
           {
             id: createId('rd'),
-            date: new Date().toISOString().slice(0, 10),
+            date: todayIso(),
             rewardId: reward.id,
             rewardName: reward.name,
             points: reward.cost,
+            // Queda a la espera de que el municipio confirme la entrega.
+            status: 'solicitado',
+            deliveredAt: null,
           },
         ],
       }))
@@ -264,6 +364,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
     },
     [account, patchAccount],
   )
+
+  const deliverRedemption = useCallback(
+    (accountId: string, redemptionId: string) => {
+      patchAccount(accountId, (current) => ({
+        ...current,
+        redemptions: current.redemptions.map((r) =>
+          r.id === redemptionId
+            ? { ...r, status: 'entregado' as const, deliveredAt: todayIso() }
+            : r,
+        ),
+      }))
+    },
+    [patchAccount],
+  )
+
+  /* ==========================================================
+     Demo
+     ========================================================== */
 
   const resetDemo = useCallback(() => {
     const fresh = buildSeedAccounts()
@@ -285,8 +403,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       updateProfile,
       requestPickup,
       advancePickup,
+      confirmPickup,
       cancelPickup,
       redeem,
+      deliverRedemption,
       resetDemo,
     }),
     [
@@ -299,8 +419,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       updateProfile,
       requestPickup,
       advancePickup,
+      confirmPickup,
       cancelPickup,
       redeem,
+      deliverRedemption,
       resetDemo,
     ],
   )

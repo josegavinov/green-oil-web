@@ -66,9 +66,7 @@ Luego señala solo tres cosas:
 > "Todo lo demás es detalle. La pregunta del dueño del restaurante es
 > siempre la misma: cuánto llevo, cuánto me falta, qué me llevo."
 
-### Minuto 2–4 · El momento clave: solicitar una recolección
-
-Este es **el** momento de la demo. Todo lo anterior lo prepara.
+### Minuto 2–3 · Solicitar, y dejar la tensión abierta
 
 Ve a **Recolecciones** → panel derecho.
 
@@ -77,58 +75,84 @@ Ve a **Recolecciones** → panel derecho.
 Clic en el chip **40 L**. **Detente antes de enviar** y señala el recuadro
 verde:
 
-> "Fíjense: antes de confirmar nada, ya le estoy diciendo cuántos puntos va
-> a ganar. 400. No hay letra chica."
+> "Me dice que son 400 puntos *estimados*. Estimados, porque todavía nadie
+> pesó nada."
 
-Clic en **Solicitar recolección**.
+Clic en **Solicitar recolección**. Aparece la fila con estado **Pendiente**,
+columna "Pesados" en *Por confirmar*, y **puntos en guion**.
 
-Suena el toast, sube el contador de puntos arriba, aparece la fila nueva en
-el historial con estado **Pendiente**.
+> "Fíjense en algo importante: **no gané ni un punto todavía**. Yo declaré
+> 40 litros, pero mi palabra no vale puntos. Vale el peso del camión."
 
-> "Listo. El municipio ya lo ve. Y él ya tiene sus 400 puntos."
+Ahora ve a **Recompensas** y prepara el momento siguiente. Señala
+**Publicidad municipal**:
 
-### Minuto 4–5 · Canjear
+> "Miren esta recompensa: me faltan 300 puntos. Guárdenla en la cabeza."
 
-Ve a **Recompensas**.
+Y señala **Certificado Restaurante Verde**, que aparece con candado:
 
-> "¿Y esos puntos para qué? Para esto."
+> "Y esta no la puedo canjear ni ahorrando: exige nivel Oro y yo soy Plata.
+> El nivel no es un adorno, es una llave."
 
-Señala una recompensa **bloqueada** y su barra de progreso:
-
-> "Esta todavía no la alcanza, pero ve exactamente cuánto le falta. Eso es
-> lo que hace que vuelva a entregar el mes siguiente."
-
-Canjea una que sí alcance. Muestra cómo baja el saldo y aparece en el
-historial de canjes.
-
-### Minuto 5–7 · Cambiar de sombrero: el municipio
+### Minuto 3–5 · Cambiar de sombrero: el municipio cierra el círculo
 
 Sidebar → **Cerrar sesión** → **Iniciar sesión** → botón **Municipio**.
 
-> "Ahora soy el municipio. Y esto es otra aplicación distinta, con otro
-> menú, aunque sea la misma plataforma."
+> "Ahora soy el municipio de Guayaquil. Otro menú, otra aplicación, misma
+> plataforma. Y ojo: veo Guayaquil. Los restaurantes de Quito y Cuenca
+> están en el sistema, pero no son míos."
 
-Ve a **Recolecciones**. **Busca la solicitud que acabas de crear** — está
-arriba, con el nombre del restaurante.
+Ve a **Recolecciones**. Filtra o busca la fila **En ruta** de El Buen Sabor.
 
-> "Aquí está la solicitud que hice hace dos minutos, con nombre y apellido.
-> El municipio no recibe un WhatsApp: recibe una bandeja."
+> "El camión ya está en la puerta. Aquí es donde el municipio hace su
+> trabajo."
 
-Clic en **Avanzar** dos o tres veces. Ve cambiando el estado:
-Pendiente → Programada → En ruta → Recolectada.
+Clic en **Confirmar**. Se abre el diálogo con los litros declarados
+precargados. **Cambia la cifra** — por ejemplo de 41 a 38:
 
-> "Y el restaurante ve ese cambio de estado en su propio panel. Nadie
-> llama a preguntar 'oye, ¿ya pasaron?'."
+> "El restaurante declaró 41 litros. La balanza dice 38. Escribo 38, y
+> fíjense cómo cambian los puntos aquí abajo en tiempo real. Nadie infla
+> nada: manda el peso."
 
-Termina en **Panel general**:
+Clic en **Confirmar y acreditar**.
 
-> "Y arriba, esto es lo que un municipio necesita para rendir cuentas:
-> cuántos establecimientos, cuántos litros, cuánto CO₂. Con esto se
-> presenta un informe de gestión."
+> "Recién ahora existen los puntos."
 
-### Minuto 7–8 · Cerrar
+Pasa a **Recompensas** (menú del municipio):
 
-Vuelve al **Mapa** del municipio.
+> "Y esta es la otra mitad: los canjes tampoco se dan solos. Cuando un
+> restaurante canjea, cae aquí como *por entregar*, y alguien tiene que
+> confirmar que el beneficio llegó."
+
+Marca uno como entregado.
+
+### Minuto 5–6 · Volver y cobrar la promesa
+
+Vuelve a entrar como **Restaurante**. Ve directo a **Recompensas**.
+
+> "¿Se acuerdan de los 300 puntos que me faltaban?"
+
+**Publicidad municipal** ahora aparece **Disponible**. Cánjeala.
+
+> "Ahí está. Y noten que queda en *por entregar*: yo ya gasté mis puntos,
+> pero el municipio todavía tiene que darme la publicidad. Las dos partes
+> quedan comprometidas."
+
+Baja a **Tus certificados**. Abre uno.
+
+> "Y esto es lo que se queda cuando los puntos ya se gastaron: el
+> certificado del nivel, con el nombre del restaurante, los litros y el
+> agua protegida. Se imprime y se cuelga en la pared."
+
+### Minuto 6–8 · Cerrar
+
+Entra como **Municipio** → **Panel general**:
+
+> "Y esto es lo que un municipio necesita para rendir cuentas: cuántos
+> establecimientos, cuántos litros confirmados, cuánto CO₂, y arriba, qué
+> está esperando una decisión suya."
+
+Termina en el **Mapa**:
 
 > "Y esta es la foto completa: dónde están los restaurantes, por dónde van
 > los camiones."
@@ -146,15 +170,21 @@ Vuelve al **Mapa** del municipio.
 
 ## 3. Versión corta (3 minutos)
 
-Cuando te dan poco tiempo o es una conversación de pasillo:
+Cuando te dan poco tiempo o es una conversación de pasillo. El hilo es
+**"mi palabra no vale puntos, vale el peso del camión"**:
 
-1. Landing → scroll a Impacto (20 s)
-2. Acceso rápido **Restaurante** → dashboard, 15 s en silencio
-3. Recolecciones → chip 40 L → señalar los puntos previstos → enviar
-4. Recompensas → canjear una
-5. Acceso rápido **Municipio** → Recolecciones → **Avanzar** la solicitud
+1. Acceso rápido **Restaurante** → **Recompensas**: señala *Publicidad
+   municipal*, "me faltan 300 puntos"
+2. **Municipio** → **Recolecciones** → fila *En ruta* → **Confirmar**,
+   cambia la cifra, acredita
+3. **Restaurante** → **Recompensas**: ya está disponible → canjéala
+4. Abre un **certificado**
 
 Corta ahí. El resto solo si preguntan.
+
+> Si te sobran 30 segundos, el mejor añadido es el **candado de nivel** del
+> Certificado Verde: explica el modelo de fidelización sin una sola
+> diapositiva.
 
 ---
 
@@ -178,8 +208,18 @@ problema que le quita de encima a esa persona.
 
 > "Usted no, pero su vecino sí. Y el municipio también: cuando publica
 > quiénes son los que más reciclan, ese primer puesto vale más que el
-> voucher. Es publicidad gratis con la marca del municipio detrás. Si no le
-> interesa, ignore la pantalla; no le quita nada."
+> voucher. Es publicidad gratis con la marca del municipio detrás. Y ojo,
+> compite contra los restaurantes de su ciudad, no contra los de Quito. Si
+> no le interesa, ignore la pantalla; no le quita nada."
+
+**"¿De qué me sirven los niveles?"**
+
+> "De dos cosas. Una la puede colgar en la pared: cada nivel emite un
+> certificado con el nombre de su restaurante y los litros que recuperó. La
+> otra es la que importa a fin de mes: las mejores recompensas no se compran
+> sólo con puntos, exigen nivel. El Certificado Verde pide Oro. Puede tener
+> los puntos y aun así no alcanzarlo si no ha sido constante. Eso es
+> justamente lo que premia: la constancia, no el mes suelto."
 
 **"¿Para qué el módulo de impacto ambiental, si lo que quiero son los
 puntos?"**
@@ -216,6 +256,14 @@ puntos?"**
 > "Porque la hoja de ruta le dice a dónde fue el camión, no cuánto trajo ni
 > de quién. Acá cada litro tiene nombre, fecha y estado. Cuando le pidan un
 > informe de gestión ambiental, hoy eso se arma a mano; aquí ya está."
+
+**"¿Esto sirve para varias ciudades o hay que instalarlo en cada una?"**
+
+> "Es una sola plataforma con los programas separados. Guayaquil ve
+> Guayaquil, Quito ve Quito. Cada municipio administra su padrón, sus rutas
+> y sus canjes sin ver los del otro." *(Muéstralo: entra como el municipio
+> de Quito y compara el padrón.)* "Para una mancomunidad o un programa
+> provincial, eso significa que no hay que multiplicar sistemas."
 
 **"¿Para qué el módulo de rutas si las rutas ya existen?"**
 
@@ -278,10 +326,24 @@ apretar.)*
 
 **"¿Y si me equivoco al registrar los litros?"**
 
-> "Mientras esté en Pendiente, el restaurante la cancela él mismo y los
-> puntos se revierten." *(Muéstralo: es real, botón Cancelar en el
-> historial.)* "Una vez que el camión la marcó como recolectada, ya no,
-> porque ahí hay un pesaje físico de por medio."
+> "No pasa nada, porque lo que usted declara **no le da puntos**. Los puntos
+> los da el peso que registra el municipio cuando pasa el camión. Su cifra
+> sólo sirve para que sepan qué tan grande viene la parada." *(Muéstralo:
+> la columna "Pesados" dice *Por confirmar* y los puntos están en guion.)*
+
+**"¿Y si el municipio se equivoca al pesar, o hace trampa?"**
+
+> "Ahí sí hay un problema, y es honesto decirlo: hoy el municipio ingresa
+> el peso a mano y nadie lo audita. En producción eso se resuelve con la
+> balanza del camión emitiendo el dato, o con una firma del restaurante al
+> momento del retiro. Es una de las cosas que hay que definir."
+
+**"¿Por qué el municipio tiene que aprobar la entrega de un premio?"**
+
+> "Porque el punto se descuenta al instante pero el voucher no aparece solo.
+> Sin ese paso, el restaurante gasta sus puntos y nadie queda registrado
+> como responsable de entregarle el beneficio. Con este paso, hay un
+> pendiente visible con nombre y fecha."
 
 ---
 
@@ -309,9 +371,21 @@ apretar.)*
 | Dejar todo limpio | Sidebar → **Reiniciar demo** |
 | Contraseña (si la piden) | `greenoil` |
 | Crear una recolección rápido | Recolecciones → chip **40 L** → Solicitar |
-| Mover una solicitud de estado | Municipio → Recolecciones → **Avanzar** |
+| Acreditar puntos | Municipio → Recolecciones → fila *En ruta* → **Confirmar** |
+| Entregar un premio | Municipio → Recompensas → **Marcar entregada** |
+| Mostrar un certificado | Restaurante → Recompensas → tarjeta de nivel |
+| Mostrar otra ciudad | Login con `quito@greenoil.ec` |
 | Mostrar el tema oscuro | Botón de luna, arriba a la derecha |
 
-**Correos de las cuentas**, por si alguien quiere que escribas el login a
-mano: `demo@greenoil.ec` (restaurante) y `municipio@greenoil.ec`
-(municipio).
+**Estado con el que arranca la demo** (tras *Reiniciar demo*):
+
+- El Buen Sabor: nivel **Plata**, saldo **1.500 pts**
+- Tiene una recolección **en ruta** y una **pendiente**
+- *Publicidad municipal* está a **300 puntos** de distancia — confirmar la
+  recolección en ruta la desbloquea
+- *Certificado Verde* está bloqueado por nivel (pide Oro)
+- El municipio de Guayaquil arranca con **5 recolecciones abiertas** y
+  **2 canjes por entregar**
+
+**Correos**: `demo@greenoil.ec` (restaurante), `municipio@greenoil.ec`
+(Guayaquil), `quito@greenoil.ec`, `cuenca@greenoil.ec`.

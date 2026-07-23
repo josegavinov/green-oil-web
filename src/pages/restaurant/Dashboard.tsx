@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import {
   Award,
   CalendarClock,
+  Clock,
   Droplets,
   Leaf,
   Sparkles,
@@ -45,35 +46,40 @@ export function Dashboard() {
 
   const data = useMemo(() => {
     if (!account) return null
-    const recent = sortedPickups(account.pickups).slice(0, 5)
     return {
       series: monthlySeries(account.pickups),
-      recent,
+      recent: sortedPickups(account.pickups).slice(0, 5),
       impact: impactFor(account.liters),
-      level: levelProgress(account.points),
+      // El nivel depende de los puntos históricos, no del saldo.
+      level: levelProgress(account.lifetimePoints),
       goal: goalProgress(account.liters),
+      pending: account.pickups.filter((p) => p.status !== 'recolectada'),
     }
   }, [account])
 
   if (!account || !data) return null
 
   const columns: Column<Pickup>[] = [
-    {
-      key: 'date',
-      header: 'Fecha',
-      render: (row) => formatDateShort(row.date),
-    },
+    { key: 'date', header: 'Fecha', render: (row) => formatDateShort(row.date) },
     {
       key: 'liters',
       header: 'Litros',
       numeric: true,
-      render: (row) => formatLiters(row.liters),
+      render: (row) =>
+        row.collectedLiters === null
+          ? `${formatLiters(row.requestedLiters)} (declarados)`
+          : formatLiters(row.collectedLiters),
     },
     {
       key: 'points',
       header: 'Puntos',
       numeric: true,
-      render: (row) => `+${formatNumber(row.points)}`,
+      render: (row) =>
+        row.points > 0 ? (
+          `+${formatNumber(row.points)}`
+        ) : (
+          <span style={{ color: 'var(--text-muted)' }}>—</span>
+        ),
     },
     {
       key: 'status',
@@ -98,23 +104,23 @@ export function Dashboard() {
         <StatCard
           label="Puntos disponibles"
           value={formatNumber(account.points)}
-          hint={`Nivel ${levelForPoints(account.points)}`}
+          hint={`Nivel ${levelForPoints(account.lifetimePoints)}`}
           icon={Sparkles}
           tone="green"
         />
         <StatCard
           label="Litros reciclados"
           value={formatNumber(account.liters)}
-          hint={`${account.pickups.length} recolecciones`}
+          hint="Confirmados por el municipio"
           icon={Droplets}
           tone="blue"
         />
         <StatCard
-          label="CO₂ evitado"
-          value={formatCo2(data.impact.co2Avoided)}
-          hint="2,5 kg por litro entregado"
-          icon={Leaf}
-          tone="teal"
+          label="Solicitudes en curso"
+          value={formatNumber(data.pending.length)}
+          hint="A la espera de confirmación"
+          icon={Clock}
+          tone="amber"
         />
         <StatCard
           label="Nivel actual"
@@ -133,7 +139,7 @@ export function Dashboard() {
         <Card>
           <CardHeader
             title="Litros reciclados por mes"
-            subtitle="Últimos 7 meses de actividad"
+            subtitle="Sólo recolecciones confirmadas, últimos 7 meses"
           />
           <CardBody>
             <LitersChart data={data.series} height={300} />
@@ -177,7 +183,7 @@ export function Dashboard() {
               </div>
               <p className={styles.levelHint}>
                 {data.level.next
-                  ? `Te faltan ${formatNumber(data.level.pointsToNext)} puntos para alcanzar ${data.level.next}.`
+                  ? `Te faltan ${formatNumber(data.level.pointsToNext)} puntos para ${data.level.next}, que desbloquea nuevas recompensas.`
                   : 'Alcanzaste el nivel más alto del programa.'}
               </p>
             </CardBody>
@@ -191,10 +197,11 @@ export function Dashboard() {
             title="Últimas recolecciones"
             subtitle="Las cinco entregas más recientes"
             actions={
-              <Link to="/app/recolecciones">
-                <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>
-                  Ver todas
-                </span>
+              <Link
+                to="/app/recolecciones"
+                style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}
+              >
+                Ver todas
               </Link>
             }
           />
@@ -207,7 +214,7 @@ export function Dashboard() {
                 <EmptyState
                   icon={Truck}
                   title="Todavía no registras entregas"
-                  description="Cuando solicites tu primera recolección, aparecerá aquí junto con los puntos ganados."
+                  description="Cuando solicites tu primera recolección aparecerá aquí, y sumarás puntos al confirmarse."
                   action={
                     <ButtonLink to="/app/recolecciones" size="sm">
                       Solicitar recolección

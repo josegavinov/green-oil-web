@@ -5,8 +5,9 @@ import { AlertCircle, Building2, Mail, Store } from 'lucide-react'
 import { useApp } from '@/store/useApp'
 import { useToast } from '@/store/useToast'
 import { Button } from '@/components/ui/Button'
-import { Field } from '@/components/ui/Field'
+import { Field, SelectField } from '@/components/ui/Field'
 import { ROLE_HOME } from '@/components/layout/navigation'
+import { CITIES, DEFAULT_CITY_ID } from '@/data/cities'
 import type { Role } from '@/types'
 import { AuthLayout, authStyles as styles } from './AuthLayout'
 
@@ -84,6 +85,7 @@ export function Register() {
 
   const [form, setForm] = useState<FormState>(EMPTY)
   const [role, setRole] = useState<Role>('restaurant')
+  const [cityId, setCityId] = useState<string>(DEFAULT_CITY_ID)
   const [errors, setErrors] = useState<Errors>({})
   const [globalError, setGlobalError] = useState<string | null>(null)
 
@@ -113,6 +115,7 @@ export function Register() {
       phone: form.phone,
       address: form.address,
       role,
+      cityId,
     })
 
     if (!result.ok) {
@@ -162,6 +165,23 @@ export function Register() {
             ))}
           </div>
         </div>
+
+        <SelectField
+          label="Ciudad"
+          value={cityId}
+          onChange={(e) => setCityId(e.target.value)}
+          hint={
+            role === 'city'
+              ? 'Administrarás únicamente el programa de esta ciudad.'
+              : 'Determina qué municipio recolecta tu aceite y con quién compites en el ranking.'
+          }
+        >
+          {CITIES.map((city) => (
+            <option key={city.id} value={city.id}>
+              {city.name} · {city.province}
+            </option>
+          ))}
+        </SelectField>
 
         <Field
           label={role === 'city' ? 'Nombre de la entidad' : 'Nombre del restaurante'}

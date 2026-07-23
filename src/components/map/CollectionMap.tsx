@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { MapContainer, Marker, Polyline, Popup, TileLayer } from 'react-leaflet'
 import L from 'leaflet'
 import type { Account, Route } from '@/types'
-import { CITY_CENTER, ROUTE_STATUS_LABEL } from '@/data/routes'
+import { ROUTE_STATUS_LABEL } from '@/data/routes'
+import { CITIES } from '@/data/cities'
 import { formatLiters } from '@/lib/format'
 import styles from './CollectionMap.module.css'
 
@@ -49,7 +50,7 @@ function useTruckPosition(path: [number, number][], intervalMs = 3000) {
     return () => window.clearInterval(timer)
   }, [path, intervalMs])
 
-  return path[Math.min(index, path.length - 1)] ?? CITY_CENTER
+  return path[Math.min(index, path.length - 1)] ?? CITIES[0].center
 }
 
 interface CollectionMapProps {
@@ -66,7 +67,7 @@ interface CollectionMapProps {
 export function CollectionMap({
   restaurants,
   routes = [],
-  center = CITY_CENTER,
+  center = CITIES[0].center,
   zoom = 12,
   height = 460,
   showTruck = true,

@@ -31,6 +31,12 @@
   color: var(--text-secondary);
 }
 
+.previewNote {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
 .previewValue {
   font-size: var(--text-xl);
   font-weight: 800;

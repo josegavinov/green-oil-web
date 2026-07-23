@@ -7,36 +7,71 @@
 /** Rol con el que se navega la aplicación. */
 export type Role = 'restaurant' | 'city'
 
-/** Estado del ciclo de vida de una recolección. */
+/**
+ * Estado del ciclo de vida de una recolección.
+ * Los puntos se acreditan sólo al llegar a "recolectada", cuando el
+ * municipio confirma los litros realmente pesados.
+ */
 export type PickupStatus = 'pendiente' | 'programada' | 'en_ruta' | 'recolectada'
 
 /** Nivel de fidelización, derivado de los puntos acumulados. */
 export type Level = 'Bronce' | 'Plata' | 'Oro' | 'Platino'
 
+/** Estado de un canje: el municipio debe confirmar la entrega. */
+export type RedemptionStatus = 'solicitado' | 'entregado'
+
+/** Ciudad que opera su propio programa GreenOil. */
+export interface City {
+  id: string
+  name: string
+  province: string
+  /** Centro del mapa. */
+  center: [number, number]
+  zoom: number
+}
+
 /** Una solicitud de recolección de aceite. */
 export interface Pickup {
   id: string
-  /** ISO date (YYYY-MM-DD) */
+  /** ISO date (YYYY-MM-DD) de la entrega prevista. */
   date: string
-  liters: number
+  /** Litros declarados por el restaurante al solicitar. */
+  requestedLiters: number
+  /** Litros pesados por el municipio. null hasta que se confirma. */
+  collectedLiters: number | null
+  /** Puntos acreditados. 0 hasta que se confirma la recolección. */
   points: number
   status: PickupStatus
+  /** ISO date en que el municipio confirmó la recolección. */
+  collectedAt: string | null
 }
 
 /** Un canje de puntos por una recompensa del catálogo. */
 export interface Redemption {
   id: string
-  /** ISO date (YYYY-MM-DD) */
+  /** ISO date (YYYY-MM-DD) de la solicitud de canje. */
   date: string
   rewardId: string
   rewardName: string
   points: number
+  status: RedemptionStatus
+  /** ISO date en que el municipio marcó la entrega. */
+  deliveredAt: string | null
+}
+
+/** Certificado emitido al alcanzar un nivel. */
+export interface Certificate {
+  level: Level
+  /** ISO date en que se alcanzó el nivel. */
+  date: string
 }
 
 /** Cuenta de la aplicación. Restaurantes y municipio comparten forma. */
 export interface Account {
   id: string
   role: Role
+  /** Ciudad a la que pertenece la cuenta. */
+  cityId: string
   name: string
   email: string
   /** Sólo demo: se guarda en claro y se compara literal. No es seguridad. */
@@ -48,11 +83,16 @@ export interface Account {
   lng: number
   /** ISO datetime de creación. */
   createdAt: string
+  /** Litros efectivamente recolectados (confirmados por el municipio). */
   liters: number
+  /** Puntos disponibles, ya descontados los canjes. */
   points: number
+  /** Puntos ganados históricamente. Determina el nivel; no baja al canjear. */
+  lifetimePoints: number
   pickups: Pickup[]
   redemptions: Redemption[]
-  /** true para las cuentas sembradas por la demo (no borrables). */
+  certificates: Certificate[]
+  /** true para las cuentas sembradas por la demo. */
   isDemo: boolean
 }
 
@@ -62,12 +102,15 @@ export interface Reward {
   name: string
   description: string
   cost: number
+  /** Nivel mínimo requerido, además del costo en puntos. */
+  minLevel: Level
   icon: 'ticket' | 'shopping' | 'award' | 'megaphone' | 'wrench' | 'leaf'
 }
 
 /** Ruta de recolección mostrada en el panel municipal y el mapa. */
 export interface Route {
   id: string
+  cityId: string
   name: string
   zone: string
   driver: string

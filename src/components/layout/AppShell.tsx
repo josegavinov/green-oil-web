@@ -7,6 +7,7 @@ import { Logo } from '@/components/ui/Logo'
 import { Button } from '@/components/ui/Button'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { formatNumber } from '@/lib/format'
+import { cityName } from '@/data/cities'
 import { ROLE_LABEL, navFor } from './navigation'
 import styles from './AppShell.module.css'
 
@@ -87,7 +88,9 @@ export function AppShell() {
         </div>
 
         <div className={styles.roleTag}>
-          <p className={styles.roleTagLabel}>{ROLE_LABEL[account.role]}</p>
+          <p className={styles.roleTagLabel}>
+            {ROLE_LABEL[account.role]} · {cityName(account.cityId)}
+          </p>
           <p className={styles.roleTagName} title={account.name}>
             {account.name}
           </p>
