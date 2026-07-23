@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GreenOil | Perfil</title>
+
+<link rel="stylesheet" href="dashboard.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <div class="circle"></div>
+
+        <h2>GreenOil</h2>
+
+    </div>
+
+    <ul>
+
+        <li onclick="window.location.href='dashboard.html'">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </li>
+
+        <li class="active">
+            <i class="fa-solid fa-user"></i>
+            Perfil
+        </li>
+
+        <li onclick="window.location.href='recompensas.html'">
+            <i class="fa-solid fa-gift"></i>
+            Recompensas
+        </li>
+
+        <li onclick="cerrarSesion()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Salir
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+<header>
+
+<h1>Mi Perfil</h1>
+
+<p>Información del restaurante</p>
+
+</header>
+
+<section class="panel">
+
+<h2>Datos Generales</h2>
+
+<form id="perfilForm">
+<div class="input-group">
+
+<label>Nombre</label>
+
+<input
+type="text"
+id="perfilNombre">
+
+</div>
+
+<div class="input-group">
+
+<label>Correo</label>
+
+<input
+type="email"
+id="perfilEmail">
+
+</div>
+
+<div class="input-group">
+
+<label>Teléfono</label>
+
+<input
+type="text"
+id="perfilTelefono">
+
+</div>
+
+<div class="input-group">
+
+<label>Dirección</label>
+
+<input
+type="text"
+id="perfilDireccion">
+
+</div>
+
+<button
+type="submit"
+class="btn-primary">
+
+Guardar Cambios
+
+</button>
+
+</form>
+
+</section>
+
+</div>
+
+<script src="auth.js"></script>
+<script src="profile.js"></script>
+
+</body>
+</html>

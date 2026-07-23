@@ -1,0 +1,672 @@
+/*=========================================
+            GREENOIL LOGIN
+==========================================*/
+
+:root{
+
+    --primary:#22c55e;
+    --primary-dark:#16a34a;
+    --secondary:#0f172a;
+    --background:#f4f7fb;
+    --white:#ffffff;
+    --gray:#64748b;
+    --border:#e2e8f0;
+
+}
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #dcfce7,
+        #f0fdf4,
+        #ffffff
+    );
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+}
+
+/*=========================================
+            CONTENEDOR
+==========================================*/
+
+.container{
+
+    width:1200px;
+
+    max-width:95%;
+
+    min-height:700px;
+
+    background:white;
+
+    border-radius:35px;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    overflow:hidden;
+
+    box-shadow:0 35px 80px rgba(0,0,0,.12);
+
+}
+
+/*=========================================
+            LADO IZQUIERDO
+==========================================*/
+
+.left{
+
+    background:linear-gradient(
+        180deg,
+        #22c55e,
+        #16a34a
+    );
+
+    color:white;
+
+    padding:70px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:60px;
+
+}
+
+.circle{
+
+    width:50px;
+
+    height:50px;
+
+    border-radius:50%;
+
+    background:white;
+
+}
+
+.logo h2{
+
+    font-size:34px;
+
+}
+
+.left h1{
+
+    font-size:56px;
+
+    line-height:1.1;
+
+    margin-bottom:25px;
+
+}
+
+.left p{
+
+    line-height:1.9;
+
+    opacity:.95;
+
+    margin-bottom:35px;
+
+}
+
+.left ul{
+
+    list-style:none;
+
+}
+
+.left li{
+
+    margin-bottom:18px;
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:center;
+
+}
+
+.left i{
+
+    color:#dcfce7;
+
+}
+
+/*=========================================
+            LADO DERECHO
+==========================================*/
+
+.right{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#ffffff;
+
+}
+/*=========================================
+            TARJETA LOGIN
+==========================================*/
+
+.login-card{
+
+    width:430px;
+
+    max-width:90%;
+
+    background:#ffffff;
+
+    border-radius:28px;
+
+    padding:50px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+
+    animation:fadeUp .8s ease;
+
+}
+
+.login-card h2{
+
+    font-size:38px;
+
+    color:var(--secondary);
+
+    margin-bottom:10px;
+
+}
+
+.login-card p{
+
+    color:var(--gray);
+
+    margin-bottom:35px;
+
+}
+
+/*=========================================
+            FORMULARIO
+==========================================*/
+
+.input-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    margin-bottom:22px;
+
+}
+
+.input-group label{
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+    color:#334155;
+
+}
+
+.input-group input{
+
+    width:100%;
+
+    padding:16px 18px;
+
+    border:1px solid var(--border);
+
+    border-radius:14px;
+
+    outline:none;
+
+    font-size:15px;
+
+    transition:.3s;
+
+    background:#fafafa;
+
+}
+
+.input-group input:focus{
+
+    border-color:var(--primary);
+
+    background:white;
+
+    box-shadow:0 0 0 4px rgba(34,197,94,.15);
+
+}
+
+/*=========================================
+            RECORDAR
+==========================================*/
+
+.remember{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+    font-size:14px;
+
+}
+
+.remember label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:var(--gray);
+
+}
+
+.remember a{
+
+    color:var(--primary);
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.remember a:hover{
+
+    text-decoration:underline;
+
+}
+
+/*=========================================
+            BOTÓN
+==========================================*/
+
+.btn-login{
+
+    width:100%;
+
+    padding:16px;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+
+    color:white;
+
+    border:none;
+
+    border-radius:14px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.btn-login:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 30px rgba(34,197,94,.30);
+
+}
+
+/*=========================================
+            REGISTRO
+==========================================*/
+
+.register{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    color:var(--gray);
+
+}
+
+.register a{
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    text-decoration:none;
+
+}
+
+.register a:hover{
+
+    text-decoration:underline;
+
+}
+/*=========================================
+        GLASSMORPHISM
+==========================================*/
+
+.login-card{
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+}
+
+.login-card:hover{
+
+    transform:translateY(-8px);
+
+    transition:.35s;
+
+}
+
+/*=========================================
+        ICONOS INPUT
+==========================================*/
+
+.input-group{
+
+    position:relative;
+
+}
+
+.input-group input{
+
+    transition:all .3s ease;
+
+}
+
+.input-group input:hover{
+
+    border-color:var(--primary);
+
+}
+
+/*=========================================
+        ANIMACIONES
+==========================================*/
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.left{
+
+    animation:fadeUp .9s ease;
+
+}
+
+.right{
+
+    animation:fadeUp 1.1s ease;
+
+}
+
+/*=========================================
+        BOTONES
+==========================================*/
+
+button{
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+button:active{
+
+    transform:scale(.98);
+
+}
+
+/*=========================================
+        SCROLLBAR
+==========================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#ecfdf5;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#22c55e;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#15803d;
+
+}
+
+/*=========================================
+        RESPONSIVE TABLET
+==========================================*/
+
+@media(max-width:992px){
+
+.container{
+
+    grid-template-columns:1fr;
+
+    width:95%;
+
+}
+
+.left{
+
+    padding:50px;
+
+    text-align:center;
+
+}
+
+.left h1{
+
+    font-size:42px;
+
+}
+
+.left ul{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+.right{
+
+    padding:50px 0;
+
+}
+
+}
+
+/*=========================================
+        RESPONSIVE MOVIL
+==========================================*/
+
+@media(max-width:768px){
+
+body{
+
+    padding:20px;
+
+}
+
+.container{
+
+    border-radius:20px;
+
+}
+
+.left{
+
+    padding:35px;
+
+}
+
+.left h1{
+
+    font-size:34px;
+
+}
+
+.left p{
+
+    font-size:15px;
+
+}
+
+.logo{
+
+    justify-content:center;
+
+}
+
+.login-card{
+
+    width:100%;
+
+    padding:35px;
+
+}
+
+.login-card h2{
+
+    font-size:30px;
+
+}
+
+.remember{
+
+    flex-direction:column;
+
+    gap:15px;
+
+    align-items:flex-start;
+
+}
+
+}
+
+/*=========================================
+        RESPONSIVE EXTRA PEQUEÑO
+==========================================*/
+
+@media(max-width:480px){
+
+.left{
+
+    display:none;
+
+}
+
+.container{
+
+    min-height:auto;
+
+    grid-template-columns:1fr;
+
+}
+
+.login-card{
+
+    border-radius:0;
+
+    width:100%;
+
+    max-width:100%;
+
+    box-shadow:none;
+
+}
+
+body{
+
+    background:white;
+
+}
+
+}

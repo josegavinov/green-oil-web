@@ -1,0 +1,44 @@
+.map {
+  height: var(--map-height, 460px);
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legendSwatch {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  border: 2px solid var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.popupTitle {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--gray-900);
+  margin-bottom: 2px;
+}
+
+.popupMeta {
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+}

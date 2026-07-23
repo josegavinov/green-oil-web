@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GreenOil | Reciclaje Inteligente</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!--==================== NAVBAR ====================-->
+
+    <nav>
+
+        <div class="logo">
+
+            <div class="circle"></div>
+
+            <h2>GreenOil</h2>
+
+        </div>
+
+        <ul>
+
+            <li><a href="#inicio">Inicio</a></li>
+
+            <li><a href="#dashboard">Dashboard</a></li>
+
+            
+
+            <li><a href="#impacto">Impacto</a></li>
+
+            <li><a href="#recompensas">Recompensas</a></li>
+
+            <li><a href="#perfil">Perfil</a></li>
+
+        </ul>
+
+        <button
+           id="loginBtn"
+           onclick="window.location.href='login.html'">
+
+          Iniciar Sesión
+
+         </button>
+
+    </nav>
+
+    <!--==================== HERO ====================-->
+
+    <section class="hero" id="inicio">
+
+        <div class="hero-left">
+
+            <span class="badge">
+
+                🌱 Plataforma Ambiental
+
+            </span>
+
+            <h1>
+
+                Convierte tu aceite usado
+
+                <span>
+
+                    en recompensas.
+
+                </span>
+
+            </h1>
+
+            <p>
+
+                GreenOil conecta restaurantes con el municipio para
+                reciclar aceite vegetal usado y generar incentivos
+                mediante un sistema de puntos.
+
+            </p>
+
+            <div class="buttons">
+
+                <button class="primary"
+    onclick="window.location.href='registro.html'">
+
+                    Comenzar
+
+               
+            </div>
+
+            <div class="stats">
+
+                <div>
+
+                    <h2>350</h2>
+
+                    <span>Restaurantes</span>
+
+                </div>
+
+                <div>
+
+                    <h2>12</h2>
+
+                    <span>Mil Litros</span>
+
+                </div>
+
+                <div>
+
+                    <h2>98</h2>
+
+                    <span>% Satisfacción</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="phone">
+
+                <div class="screen">
+
+                    <div class="card">
+
+                        <h3>
+
+                            Bienvenido
+
+                        </h3>
+
+                        <p id="userName">
+
+                            Restaurante Demo
+
+                        </p>
+
+                    </div>
+
+                    <div class="points">
+
+                        <h1 id="userPoints">
+
+                            245
+
+                        </h1>
+
+                        <span>
+
+                            puntos
+
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div class="fill"></div>
+
+                    </div>
+
+                    <div class="nextReward">
+
+                        Próxima recompensa
+
+                        <strong>
+
+                            Publicidad Municipal
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--==================== DASHBOARD ====================-->
+
+    <section id="dashboard" class="dashboard">
+
+        <h2>
+
+            Dashboard
+
+        </h2>
+
+        <div class="dashboard-grid">
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-user"></i>
+
+                <h3>Usuario</h3>
+
+                <p id="userName">
+
+                    Restaurante Demo
+
+                </p>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-coins"></i>
+
+                <h3>Puntos</h3>
+
+                <p id="userPoints">
+
+                    245
+
+                </p>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-oil-can"></i>
+
+                <h3>Litros</h3>
+
+                <p id="userLitros">
+
+                    245 L
+
+                </p>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-award"></i>
+
+                <h3>Nivel</h3>
+
+                <p id="userNivel">
+
+                    Bronce
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--==================== ESTADÍSTICAS ====================-->
+
+    <section class="estadisticas">
+
+        <h2>
+
+            Estadísticas
+
+        </h2>
+
+        <div class="dashboard-grid">
+
+            <div class="card-dashboard">
+
+                <h3>Total Litros</h3>
+
+                <h1 id="totalLitros">
+
+                    245
+
+                </h1>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <h3>Total Entregas</h3>
+
+                <h1 id="totalEntregas">
+
+                    12
+
+                </h1>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <h3>Total Puntos</h3>
+
+                <h1 id="totalPuntos">
+
+                    245
+
+                </h1>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!--==================== IMPACTO AMBIENTAL ====================-->
+
+    <section class="impacto" id="impacto">
+
+        <h2>Impacto Ambiental</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-droplet"></i>
+
+                <h3>Agua protegida</h3>
+
+                <h1 id="aguaProtegida">
+
+                    0 L
+
+                </h1>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-earth-americas"></i>
+
+                <h3>CO₂ Reducido</h3>
+
+                <h1 id="co2Reducido">
+
+                    0 Kg
+
+                </h1>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-tree"></i>
+
+                <h3>Árboles Equivalentes</h3>
+
+                <h1 id="arboles">
+
+                    0
+
+                </h1>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--==================== SOLICITAR RECOLECCIÓN ====================-->
+
+    <section class="pickup">
+
+        <h2>
+
+            Solicitar Recolección
+
+        </h2>
+
+        <p>
+
+            Ingresa la cantidad de litros de aceite vegetal usado.
+
+        </p>
+
+        <input
+            id="litros"
+            type="number"
+            placeholder="Cantidad de litros">
+
+        <button
+            class="primary"
+            onclick="solicitarRecoleccion()">
+
+            Solicitar Recolección
+
+        </button>
+
+    </section>
+
+    <!--==================== ESTADO DE LA RUTA ====================-->
+
+    <section class="ruta">
+
+        <h2>
+
+            Estado de la Ruta
+
+        </h2>
+
+        <div class="dashboard-grid">
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-truck"></i>
+
+                <h3>
+
+                    Estado
+
+                </h3>
+
+                <h2 id="estadoRuta">
+
+                    Pendiente
+
+                </h2>
+
+                <button
+                    class="primary"
+                    onclick="iniciarRuta()">
+
+                    Iniciar Ruta
+
+                </button>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                <h3>
+
+                    Próxima Recolección
+
+                </h3>
+
+                <h2 id="fechaRecoleccion">
+
+                    --
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--==================== HISTORIAL ====================-->
+
+    <section class="history">
+
+        <h2>
+
+            Historial de Recolecciones
+
+        </h2>
+
+        <input
+            id="buscar"
+            placeholder="Buscar..."
+            onkeyup="buscarHistorial()">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Fecha</th>
+
+                    <th>Litros</th>
+
+                    <th>Puntos</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="history">
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <!--==================== RANKING ====================-->
+
+    <section class="ranking">
+
+        <h2>
+
+            Ranking de Restaurantes
+
+        </h2>
+
+        <ol id="ranking">
+
+        </ol>
+
+    </section>
+
+    <!--==================== BENEFICIOS ====================-->
+
+    <section id="recompensas" class="beneficios">
+
+        <h2>
+
+            Beneficios Disponibles
+
+        </h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Beneficio</th>
+
+                    <th>Puntos</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="beneficiosTabla">
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <!--==================== INSIGNIA ====================-->
+
+    <section>
+
+        <h2>
+
+            Tu Insignia
+
+        </h2>
+
+        <div
+            id="badge"
+            class="card-dashboard">
+
+        </div>
+
+    </section>
+    <!--==================== PERFIL ====================-->
+
+    <section id="perfil" class="perfil">
+
+        <h2>
+
+            Perfil del Restaurante
+
+        </h2>
+
+        <div class="perfil-grid">
+
+            <div class="card-dashboard">
+
+                <label>Nombre</label>
+
+                <input
+                    id="restaurante"
+                    type="text"
+                    placeholder="Nombre del restaurante">
+
+                <label>Teléfono</label>
+
+                <input
+                    id="telefono"
+                    type="text"
+                    placeholder="0999999999">
+
+                <label>Correo</label>
+
+                <input
+                    id="correo"
+                    type="email"
+                    placeholder="correo@empresa.com">
+
+                <label>Dirección</label>
+
+                <input
+                    id="direccion"
+                    type="text"
+                    placeholder="Dirección">
+
+                <button
+                    class="primary"
+                    onclick="guardarPerfil()">
+
+                    Guardar Perfil
+
+                </button>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <h3>
+
+                    Fotografía
+
+                </h3>
+
+                <img
+                    id="preview"
+                    src="https://placehold.co/250x180"
+                    alt="Vista previa">
+
+                <br><br>
+
+                <input
+                    type="file"
+                    onchange="subirFoto(this)">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--==================== MAPA ====================-->
+
+    <section class="mapa-section">
+
+        <h2>
+
+            Mapa de Restaurantes
+
+        </h2>
+
+        <div id="mapa" class="mapa">
+
+        </div>
+
+    </section>
+
+    <!--==================== CALENDARIO ====================-->
+
+    <section class="calendar-section">
+
+        <h2>
+
+            Calendario de Recolecciones
+
+        </h2>
+
+        <div
+            id="calendario"
+            class="calendario">
+
+        </div>
+
+    </section>
+
+    <!--==================== PANEL MUNICIPAL ====================-->
+
+    <section class="municipio">
+
+        <h2>
+
+            Panel del Municipio
+
+        </h2>
+
+        <div class="dashboard-grid">
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-store"></i>
+
+                <h3>
+
+                    Restaurantes
+
+                </h3>
+
+                <h2 id="m-restaurantes">
+
+                    0
+
+                </h2>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-oil-can"></i>
+
+                <h3>
+
+                    Litros Recolectados
+
+                </h3>
+
+                <h2 id="m-litros">
+
+                    0
+
+                </h2>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-leaf"></i>
+
+                <h3>
+
+                    Emisiones Reducidas
+
+                </h3>
+
+                <h2 id="m-emisiones">
+
+                    0
+
+                </h2>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-route"></i>
+
+                <h3>
+
+                    Rutas Activas
+
+                </h3>
+
+                <h2 id="m-rutas">
+
+                    0
+
+                </h2>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <i class="fa-solid fa-truck-fast"></i>
+
+                <h3>
+
+                    Camiones
+
+                </h3>
+
+                <h2 id="m-camiones">
+
+                    0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--==================== CONTACTO ====================-->
+
+    <section class="contacto">
+
+        <h2>
+
+            Contáctanos
+
+        </h2>
+
+        <p>
+
+            ¿Quieres formar parte del programa GreenOil?
+
+        </p>
+
+        <button class="primary">
+
+            Solicitar Información
+
+        </button>
+
+    </section>
+
+    <!--==================== FOOTER ====================-->
+
+    <footer>
+
+        <div class="footer-logo">
+
+            <h2>
+
+                GreenOil
+
+            </h2>
+
+            <p>
+
+                Transformando aceite usado en un futuro sostenible.
+
+            </p>
+
+        </div>
+
+        <div class="social">
+
+            <i class="fab fa-facebook-f"></i>
+
+            <i class="fab fa-instagram"></i>
+
+            <i class="fab fa-x-twitter"></i>
+
+            <i class="fab fa-linkedin"></i>
+
+        </div>
+
+        <p>
+
+            © 2026 GreenOil. Todos los derechos reservados.
+
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

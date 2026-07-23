@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>GreenOil | Dashboard</title>
+
+<link rel="stylesheet"
+href="dashboard.css">
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <div class="circle"></div>
+
+        <h2>GreenOil</h2>
+
+    </div>
+
+    <ul>
+
+    <li class="active"
+        onclick="window.location.href='dashboard.html'">
+        Dashboard
+    </li>
+
+    <li onclick="window.location.href='perfil.html'">
+        Perfil
+    </li>
+
+    <li onclick="window.location.href='ranking.html'">
+        Ranking
+    </li>
+
+    <li onclick="window.location.href='recompensas.html'">
+        Recompensas
+    </li>
+
+    <li onclick="window.location.href='mapa.html'">
+        Mapa
+    </li>
+
+    <li onclick="window.location.href='municipio.html'">
+        Municipio
+    </li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+<header>
+
+<div>
+
+<h1>
+
+Hola,
+
+<span id="userName">
+
+Restaurante
+
+</span>
+
+👋
+
+</h1>
+
+<p>
+
+Bienvenido nuevamente a GreenOil
+
+</p>
+
+</div>
+
+<div class="header-right">
+
+<button id="darkMode">
+
+<i class="fa-solid fa-moon"></i>
+
+</button>
+
+<div class="avatar">
+
+<i class="fa-solid fa-user"></i>
+
+</div>
+
+</div>
+
+</header>
+
+<section class="cards">
+
+<div class="card green">
+
+<i class="fa-solid fa-star"></i>
+
+<h3>
+
+Puntos
+
+</h3>
+
+<h1 id="userPoints">
+
+0
+
+</h1>
+
+</div>
+
+<div class="card blue">
+
+<i class="fa-solid fa-oil-can"></i>
+
+<h3>
+
+Litros reciclados
+
+</h3>
+
+<h1 id="litros">
+
+0
+
+</h1>
+
+</div>
+
+<div class="card orange">
+
+<i class="fa-solid fa-leaf"></i>
+
+<h3>
+
+CO₂ evitado
+
+</h3>
+
+<h1 id="co2">
+
+0 kg
+
+</h1>
+
+</div>
+
+<div class="card purple">
+
+<i class="fa-solid fa-award"></i>
+
+<h3>
+
+Nivel
+
+</h3>
+
+<h1 id="nivel">
+
+Bronce
+
+</h1>
+
+</div>
+
+</section>
+<section class="panel">
+
+    <div class="panel-header">
+
+        <h2>Registrar Aceite</h2>
+
+    </div>
+
+    <form id="formAceite">
+
+        <div class="input-group">
+
+            <label>Cantidad de litros</label>
+
+            <input
+                type="number"
+                id="cantidadLitros"
+                min="1"
+                required>
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Fecha</label>
+
+            <input
+                type="date"
+                id="fechaAceite">
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn-primary">
+
+            Registrar Litros
+
+        </button>
+
+    </form>
+
+</section>
+<section class="panel">
+
+    <div class="panel-header">
+
+        <h2>Historial</h2>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Fecha</th>
+
+                <th>Litros</th>
+
+                <th>Puntos</th>
+
+                <th>Estado</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tablaHistorial">
+
+        </tbody>
+
+    </table>
+
+</section>
+<section class="panel">
+
+    <div class="panel-header">
+
+        <h2>Estadísticas</h2>
+
+    </div>
+
+    <div style="height:350px">
+
+        <canvas id="graficoAceite"></canvas>
+
+    </div>
+
+</section>
+<!--==================================================
+            RANKING Y RECOMPENSAS
+===================================================-->
+
+<section class="dashboard-grid">
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h2>Ranking GreenOil</h2>
+
+        </div>
+
+        <div class="ranking-list">
+
+            <div class="ranking-item">
+
+                <span class="position">🥇</span>
+
+                <div>
+
+                    <h4>Restaurante El Buen Sabor</h4>
+
+                    <small>12.540 puntos</small>
+
+                </div>
+
+            </div>
+
+            <div class="ranking-item">
+
+                <span class="position">🥈</span>
+
+                <div>
+
+                    <h4>La Parrilla</h4>
+
+                    <small>11.870 puntos</small>
+
+                </div>
+
+            </div>
+
+            <div class="ranking-item">
+
+                <span class="position">🥉</span>
+
+                <div>
+
+                    <h4>Green Burger</h4>
+
+                    <small>10.990 puntos</small>
+
+                </div>
+
+            </div>
+
+            <div class="ranking-item active-user">
+
+                <span class="position">⭐</span>
+
+                <div>
+
+                    <h4 id="rankingUsuario">
+
+                        Tu restaurante
+
+                    </h4>
+
+                    <small id="rankingPuntos">
+
+                        0 puntos
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h2>Recompensas</h2>
+
+        </div>
+
+        <div class="reward-list">
+
+            <div class="reward-card">
+
+                <i class="fa-solid fa-gift"></i>
+
+                <div>
+
+                    <h4>Voucher Supermercado</h4>
+
+                    <p>2.000 puntos</p>
+
+                </div>
+
+            </div>
+
+            <div class="reward-card">
+
+                <i class="fa-solid fa-utensils"></i>
+
+                <div>
+
+                    <h4>Descuento Insumos</h4>
+
+                    <p>3.500 puntos</p>
+
+                </div>
+
+            </div>
+
+            <div class="reward-card">
+
+                <i class="fa-solid fa-medal"></i>
+
+                <div>
+
+                    <h4>Restaurante Verde</h4>
+
+                    <p>5.000 puntos</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================================
+            IMPACTO AMBIENTAL
+===================================================-->
+
+<section class="panel">
+
+    <div class="panel-header">
+
+        <h2>Impacto Ambiental</h2>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card green">
+
+            <i class="fa-solid fa-droplet"></i>
+
+            <h3>Agua protegida</h3>
+
+            <h1 id="aguaProtegida">
+
+                0 L
+
+            </h1>
+
+        </div>
+
+        <div class="card blue">
+
+            <i class="fa-solid fa-tree"></i>
+
+            <h3>Árboles equivalentes</h3>
+
+            <h1 id="arboles">
+
+                0
+
+            </h1>
+
+        </div>
+
+        <div class="card orange">
+
+            <i class="fa-solid fa-earth-americas"></i>
+
+            <h3>CO₂ reducido</h3>
+
+            <h1 id="co2Total">
+
+                0 kg
+
+            </h1>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================================
+            NOTIFICACIONES
+===================================================-->
+
+<section class="panel">
+
+    <div class="panel-header">
+
+        <h2>Notificaciones</h2>
+
+    </div>
+
+    <div id="notifications">
+
+        <div class="notification success">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <span>
+
+                Bienvenido a GreenOil.
+
+            </span>
+
+        </div>
+
+        <div class="notification info">
+
+            <i class="fa-solid fa-bell"></i>
+
+            <span>
+
+                Tu próxima recolección está programada.
+
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script src="auth.js"></script>
+
+<script src="dashboard.js"></script>
+
+</body>
+
+</html>

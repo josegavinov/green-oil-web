@@ -1,0 +1,119 @@
+.goal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.goalMeta {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.levelBar {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-soft);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.levelFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--brand-400), var(--brand-600));
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.levelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2);
+}
+
+.levelCurrent {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.levelNext {
+  color: var(--text-muted);
+}
+
+.levelHint {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.nextPickup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--info-soft);
+  border-radius: var(--radius-md);
+}
+
+.nextPickupIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--info);
+  flex-shrink: 0;
+}
+
+.nextPickupLabel {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.nextPickupValue {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.impactList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.impactItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.impactIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.impactValue {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.impactLabel {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}

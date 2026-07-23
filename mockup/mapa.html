@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>GreenOil | Mapa</title>
+
+<link rel="stylesheet"
+href="dashboard.css">
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+
+<div class="circle"></div>
+
+<h2>GreenOil</h2>
+
+</div>
+
+<ul>
+
+<li onclick="window.location.href='dashboard.html'">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</li>
+
+<li class="active">
+
+<i class="fa-solid fa-map-location-dot"></i>
+
+Mapa
+
+</li>
+
+<li onclick="window.location.href='municipio.html'">
+
+<i class="fa-solid fa-building"></i>
+
+Municipio
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<header>
+
+<h1>Seguimiento de Ruta</h1>
+
+<p>Ubicación del camión recolector</p>
+
+</header>
+
+<section class="panel">
+
+<div id="map">
+
+</div>
+
+</section>
+<section class="dashboard-grid">
+
+<div class="panel">
+
+<h2>Estado Actual</h2>
+
+<div class="route-status">
+
+<div class="status-card">
+
+<i class="fa-solid fa-truck-fast"></i>
+
+<h3>Camión</h3>
+
+<p id="camionEstado">
+
+En ruta
+
+</p>
+
+</div>
+
+<div class="status-card">
+
+<i class="fa-solid fa-clock"></i>
+
+<h3>Tiempo</h3>
+
+<p id="tiempoRuta">
+
+20 min
+
+</p>
+
+</div>
+
+<div class="status-card">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<h3>Ubicación</h3>
+
+<p id="ubicacionRuta">
+
+Centro de Guayaquil
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+
+</script>
+
+<script src="mapa.js"></script>
+
+</body>
+
+</html>

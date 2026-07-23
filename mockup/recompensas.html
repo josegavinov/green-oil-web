@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>GreenOil | Recompensas</title>
+
+<link rel="stylesheet"
+href="dashboard.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+
+<div class="circle"></div>
+
+<h2>GreenOil</h2>
+
+</div>
+
+<ul>
+
+<li onclick="window.location.href='dashboard.html'">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</li>
+
+<li onclick="window.location.href='perfil.html'">
+
+<i class="fa-solid fa-user"></i>
+
+Perfil
+
+</li>
+
+<li class="active">
+
+<i class="fa-solid fa-gift"></i>
+
+Recompensas
+
+</li>
+
+<li onclick="cerrarSesion()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Salir
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<header>
+
+<div>
+
+<h1>Recompensas</h1>
+
+<p>Canjea tus puntos GreenOil</p>
+
+</div>
+
+<div class="header-right">
+
+<h2 id="misPuntos">
+
+0 puntos
+
+</h2>
+
+</div>
+
+</header>
+
+<section class="dashboard-grid">
+<div class="panel">
+
+<h2>Catálogo</h2>
+
+<div class="reward-list">
+
+<div class="reward-card">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+<div>
+
+<h4>Voucher $10</h4>
+
+<p>1000 puntos</p>
+
+</div>
+
+<button
+class="btn-primary"
+onclick="canjear(1000,'Voucher $10')">
+
+Canjear
+
+</button>
+
+</div>
+
+<div class="reward-card">
+
+<i class="fa-solid fa-basket-shopping"></i>
+
+<div>
+
+<h4>Voucher $25</h4>
+
+<p>2500 puntos</p>
+
+</div>
+
+<button
+class="btn-primary"
+onclick="canjear(2500,'Voucher $25')">
+
+Canjear
+
+</button>
+
+</div>
+
+<div class="reward-card">
+
+<i class="fa-solid fa-award"></i>
+
+<div>
+
+<h4>Certificado Verde</h4>
+
+<p>5000 puntos</p>
+
+</div>
+
+<button
+class="btn-primary"
+onclick="canjear(5000,'Certificado Verde')">
+
+Canjear
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+<div class="panel">
+
+<h2>Historial de Canjes</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Fecha</th>
+
+<th>Recompensa</th>
+
+<th>Puntos</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaCanjes">
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+</div>
+
+<script src="auth.js"></script>
+<script src="rewards.js"></script>
+
+</body>
+</html>

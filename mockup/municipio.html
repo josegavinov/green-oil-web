@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>GreenOil | Municipio</title>
+
+<link rel="stylesheet"
+href="dashboard.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+
+<div class="circle"></div>
+
+<h2>GreenOil Admin</h2>
+
+</div>
+
+<ul>
+
+<li class="active">
+
+<i class="fa-solid fa-building"></i>
+
+Municipio
+
+</li>
+
+<li onclick="window.location.href='dashboard.html'">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</li>
+
+<li onclick="window.location.href='recompensas.html'">
+
+<i class="fa-solid fa-gift"></i>
+
+Recompensas
+
+</li>
+
+<li onclick="cerrarSesion()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Salir
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<header>
+
+<div>
+
+<h1>Panel Municipal</h1>
+
+<p>Monitoreo general de GreenOil</p>
+
+</div>
+
+</header>
+
+<section class="cards">
+
+<div class="card green">
+
+<i class="fa-solid fa-store"></i>
+
+<h3>Restaurantes</h3>
+
+<h1 id="totalRestaurantes">
+
+1
+
+</h1>
+
+</div>
+
+<div class="card blue">
+
+<i class="fa-solid fa-oil-can"></i>
+
+<h3>Litros Totales</h3>
+
+<h1 id="totalLitros">
+
+0
+
+</h1>
+
+</div>
+
+<div class="card orange">
+
+<i class="fa-solid fa-leaf"></i>
+
+<h3>CO₂ Reducido</h3>
+
+<h1 id="totalCO2">
+
+0 kg
+
+</h1>
+
+</div>
+
+<div class="card purple">
+
+<i class="fa-solid fa-award"></i>
+
+<h3>Puntos Emitidos</h3>
+
+<h1 id="totalPuntos">
+
+0
+
+</h1>
+
+</div>
+
+</section>
+<section class="dashboard-grid">
+
+<div class="panel large">
+
+<div class="panel-header">
+
+<h2>
+
+Estadísticas Generales
+
+</h2>
+
+</div>
+
+<canvas id="graficoMunicipio">
+
+</canvas>
+
+</div>
+
+<div class="panel">
+
+<div class="panel-header">
+
+<h2>
+
+Impacto Ambiental
+
+</h2>
+
+</div>
+
+<div class="goal">
+
+<div class="circle-progress">
+
+<span id="impactoPorcentaje">
+
+100%
+
+</span>
+
+</div>
+
+<p>
+
+Meta Ambiental
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<div class="panel-header">
+
+<h2>
+
+Restaurantes Registrados
+
+</h2>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Nombre</th>
+<th>Litros</th>
+<th>Puntos</th>
+<th>Nivel</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaRestaurantes">
+
+</tbody>
+
+</table>
+
+</section>
+<section class="panel">
+
+<div class="panel-header">
+
+<h2>
+
+Rutas Programadas
+
+</h2>
+
+</div>
+
+<div class="route-status">
+
+<div class="status-card">
+
+<i class="fa-solid fa-truck"></i>
+
+<h3>Ruta Norte</h3>
+
+<p>Activa</p>
+
+</div>
+
+<div class="status-card">
+
+<i class="fa-solid fa-truck-fast"></i>
+
+<h3>Ruta Centro</h3>
+
+<p>En proceso</p>
+
+</div>
+
+<div class="status-card">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<h3>Ruta Sur</h3>
+
+<p>Programada</p>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="auth.js"></script>
+
+<script src="municipio.js"></script>
+
+</body>
+
+</html>
