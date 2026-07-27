@@ -4,6 +4,7 @@ import {
   Droplets,
   Leaf,
   RefreshCw,
+  Ticket,
   Truck,
   UserPlus,
   Users,
@@ -22,6 +23,7 @@ import {
 import { impactFor } from '@/lib/impact'
 import { formatCo2, formatDateShort, formatLiters, formatNumber } from '@/lib/format'
 import { Card, CardBody, CardHeader } from '@/components/ui/Card'
+import { QrCode } from '@/components/ui/QrCode'
 import { StatCard } from '@/components/ui/StatCard'
 import { Badge } from '@/components/ui/Badge'
 import { Button, ButtonLink } from '@/components/ui/Button'
@@ -70,28 +72,41 @@ export function RetoRanking() {
     >
       <div className={utils.stack}>
         <div className={styles.hero}>
-          <h1 className={styles.title}>Reto Ciudadano GreenOil</h1>
-          <p className={styles.subtitle}>
-            Trae tu aceite usado en una botella cerrada al stand de GreenOil,
-            acumula 10 puntos por litro y sube en el ranking de tu ciudad.
-          </p>
-          <div className={styles.heroActions}>
-            <span className={styles.live}>
-              <span className={styles.liveDot} aria-hidden />
-              {mine
-                ? `Vas #${mine.position} con ${raffleTickets(mine.points)} ${
-                    raffleTickets(mine.points) === 1 ? 'boleto' : 'boletos'
-                  } del sorteo · se actualiza solo`
-                : 'Ranking en vivo · se actualiza solo'}
-            </span>
-            <Button
-              variant="ghost"
-              size="sm"
-              icon={<RefreshCw size={15} />}
-              onClick={() => void refresh()}
-            >
-              Actualizar
-            </Button>
+          <div className={styles.heroText}>
+            <h1 className={styles.title}>Reto Ciudadano GreenOil</h1>
+            <p className={styles.subtitle}>
+              Trae tu aceite usado en una botella cerrada al stand de GreenOil,
+              acumula 10 puntos por litro y sube en el ranking de tu ciudad.
+            </p>
+            <div className={styles.heroActions}>
+              <span className={styles.live}>
+                <span className={styles.liveDot} aria-hidden />
+                {mine
+                  ? `Vas #${mine.position} con ${raffleTickets(mine.points)} ${
+                      raffleTickets(mine.points) === 1 ? 'boleto' : 'boletos'
+                    } del sorteo · se actualiza solo`
+                  : 'Ranking en vivo · se actualiza solo'}
+              </span>
+              <Button
+                variant="ghost"
+                size="sm"
+                icon={<RefreshCw size={15} />}
+                onClick={() => void refresh()}
+              >
+                Actualizar
+              </Button>
+            </div>
+          </div>
+
+          {/* Para la pantalla proyectada en el stand: quien pasa por la
+              feria escanea y cae directo en la inscripción. En teléfonos
+              se oculta: ahí basta el botón "Participar". */}
+          <div className={styles.heroQr}>
+            <QrCode
+              value={`${window.location.origin}/reto/registro`}
+              size={132}
+            />
+            <p className={styles.heroQrLabel}>Escanea y participa</p>
           </div>
         </div>
 
@@ -148,6 +163,39 @@ export function RetoRanking() {
                 tone="teal"
               />
             </div>
+
+            <Card>
+              <CardHeader
+                title="¿Qué ganas por participar?"
+                subtitle="Premios del Reto al cierre de la feria"
+              />
+              <CardBody flush>
+                <div className={styles.prizeGrid}>
+                  {RETO_PODIUM_PRIZES.map((prize) => (
+                    <div key={prize.position} className={styles.prize}>
+                      <span className={styles.prizeMedal} aria-hidden>
+                        {MEDALS[prize.position - 1]}
+                      </span>
+                      <span className={styles.prizeName}>{prize.name}</span>
+                      <span className={styles.prizeDesc}>
+                        {prize.description}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <p className={styles.raffle}>
+                  <Ticket size={18} className={styles.raffleIcon} aria-hidden />
+                  <span>
+                    Y aunque no llegues al podio: cada{' '}
+                    <strong>
+                      {RETO_RAFFLE.pointsPerTicket} puntos = 1 boleto
+                    </strong>{' '}
+                    para el sorteo de {RETO_RAFFLE.prize} entre todos los
+                    participantes.
+                  </span>
+                </p>
+              </CardBody>
+            </Card>
 
             {days.length > 1 ? (
               <div className={styles.dayTabs} role="tablist" aria-label="Día">
@@ -231,7 +279,13 @@ export function RetoRanking() {
                             {entry.deliveries > 0
                               ? `${formatLiters(entry.liters)} · ${formatNumber(
                                   entry.deliveries,
-                                )} ${entry.deliveries === 1 ? 'entrega' : 'entregas'}`
+                                )} ${
+                                  entry.deliveries === 1 ? 'entrega' : 'entregas'
+                                }${
+                                  raffleTickets(entry.points) > 0
+                                    ? ` · ${raffleTickets(entry.points)} 🎟️`
+                                    : ''
+                                }`
                               : 'Inscrito · aún sin entregas'}
                           </p>
                         </div>

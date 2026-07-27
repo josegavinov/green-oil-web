@@ -4,6 +4,7 @@ import {
   BellRing,
   CloudOff,
   Droplets,
+  QrCode as QrCodeIcon,
   Scale,
   Search,
   Sparkles,
@@ -39,6 +40,7 @@ import { Button } from '@/components/ui/Button'
 import { Field } from '@/components/ui/Field'
 import { Modal } from '@/components/ui/Modal'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { QrCode } from '@/components/ui/QrCode'
 import utils from '@/styles/utils.module.css'
 import styles from './CityReto.module.css'
 
@@ -62,6 +64,9 @@ export function CityReto() {
   const [pledgeId, setPledgeId] = useState<string | null>(null)
   const [deliveryError, setDeliveryError] = useState<string | undefined>()
   const [saving, setSaving] = useState(false)
+
+  // Modal con el QR de inscripción para imprimir o proyectar.
+  const [qrOpen, setQrOpen] = useState(false)
 
   // Modal "inscribir participante".
   const [enrollOpen, setEnrollOpen] = useState(false)
@@ -272,9 +277,21 @@ export function CityReto() {
         title="Reto Ciudadano"
         description="Inscribe participantes y registra las entregas pesadas en el stand. Los puntos se acreditan al registrar cada entrega."
         actions={
-          <Button icon={<UserPlus size={16} />} onClick={() => setEnrollOpen(true)}>
-            Inscribir participante
-          </Button>
+          <>
+            <Button
+              variant="secondary"
+              icon={<QrCodeIcon size={16} />}
+              onClick={() => setQrOpen(true)}
+            >
+              QR de inscripción
+            </Button>
+            <Button
+              icon={<UserPlus size={16} />}
+              onClick={() => setEnrollOpen(true)}
+            >
+              Inscribir participante
+            </Button>
+          </>
         }
       />
 
@@ -460,6 +477,29 @@ export function CityReto() {
             </p>
           ) : null}
         </form>
+      </Modal>
+
+      {/* ---------- Modal: QR de inscripción ---------- */}
+      <Modal
+        open={qrOpen}
+        onClose={() => setQrOpen(false)}
+        title="QR de inscripción"
+        subtitle="Imprímelo en grande para el stand o proyéctalo en la pantalla"
+      >
+        <div className={styles.qrModal}>
+          <QrCode
+            value={`${window.location.origin}/reto/registro`}
+            size={260}
+          />
+          <p className={styles.qrUrl}>
+            {window.location.origin}/reto/registro
+          </p>
+          <p className={styles.muted}>
+            Quien lo escanee cae directo en la inscripción exprés del Reto
+            (20 segundos, sin contraseña). La página pública del ranking
+            también muestra este QR en pantallas grandes.
+          </p>
+        </div>
       </Modal>
 
       {/* ---------- Modal: inscribir participante ---------- */}

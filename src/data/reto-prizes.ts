@@ -21,13 +21,13 @@ export const RETO_PODIUM_PRIZES: RetoPodiumPrize[] = [
   },
   {
     position: 2,
-    name: 'Kit ecológico',
-    description: 'Embudo recolector, termo y productos del programa.',
+    name: 'Orden de consumo de $50',
+    description: 'Para usar en comercios aliados del municipio.',
   },
   {
     position: 3,
-    name: 'Orden de consumo',
-    description: 'Vale de $10 en comercios aliados del municipio.',
+    name: 'Cupón de descuento del 40%',
+    description: 'En restaurantes participantes del programa.',
   },
 ]
 

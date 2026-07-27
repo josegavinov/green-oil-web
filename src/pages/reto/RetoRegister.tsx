@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import {
   AlertCircle,
   CheckCircle2,
@@ -18,6 +19,7 @@ import {
   saveLocalParticipant,
 } from '@/lib/reto'
 import type { LocalRetoIdentity } from '@/lib/reto'
+import { RETO_RAFFLE } from '@/data/reto-prizes'
 import { useRetoData } from '@/store/useRetoData'
 import { useToast } from '@/store/useToast'
 import { formatLiters } from '@/lib/format'
@@ -156,6 +158,12 @@ export function RetoRegister() {
                   Ganas 10 puntos por litro y subes en el ranking en vivo.
                 </p>
               </div>
+
+              <p className={styles.prizeNote}>
+                🏆 Los 3 primeros ganan premios, y cada{' '}
+                {RETO_RAFFLE.pointsPerTicket} puntos te da un boleto para el
+                sorteo entre todos. <Link to="/reto">Ver premios</Link>
+              </p>
 
               <div className={styles.pledgeBox}>
                 <p className={styles.pledgeTitle}>
