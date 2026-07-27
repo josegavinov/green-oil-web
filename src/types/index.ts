@@ -134,6 +134,62 @@ export interface RankingEntry {
   isCurrentUser: boolean
 }
 
+/* ============================================================
+   Reto Ciudadano
+   Programa abierto a la ciudadanía (piloto en ferias). A diferencia
+   del resto de la app, estos datos viven en Supabase porque los
+   participantes se inscriben desde sus propios teléfonos.
+   ============================================================ */
+
+/** Ciudadano inscrito en el Reto. Registro exprés: sin contraseña. */
+export interface RetoParticipant {
+  id: string
+  name: string
+  /** Cédula o teléfono, sólo dígitos. Identifica al participante. */
+  contact: string
+  /** ISO datetime de la inscripción. */
+  createdAt: string
+}
+
+/** Entrega de aceite validada en el stand por el equipo del programa. */
+export interface RetoDelivery {
+  id: string
+  participantId: string
+  liters: number
+  points: number
+  /** ISO datetime en que se registró la entrega. */
+  createdAt: string
+}
+
+/**
+ * Aviso de entrega: el ciudadano declara cuántos litros llevará.
+ * No otorga puntos; es el equivalente ciudadano de "solicitar
+ * recolección". Pasa a "entregada" cuando el stand pesa y confirma.
+ */
+export interface RetoPledge {
+  id: string
+  participantId: string
+  /** Litros declarados por el ciudadano. */
+  liters: number
+  status: 'anunciada' | 'entregada'
+  /** Entrega confirmada que la cerró; null mientras está pendiente. */
+  deliveryId: string | null
+  /** ISO datetime del aviso. */
+  createdAt: string
+}
+
+/** Fila del ranking del Reto, ya agregada y ordenada. */
+export interface RetoRankingEntry {
+  participantId: string
+  name: string
+  liters: number
+  points: number
+  deliveries: number
+  position: number
+  /** true si corresponde al participante inscrito desde este dispositivo. */
+  isCurrentUser: boolean
+}
+
 /** Métricas de impacto ambiental derivadas de los litros reciclados. */
 export interface ImpactMetrics {
   liters: number

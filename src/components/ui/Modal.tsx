@@ -37,14 +37,18 @@ export function Modal({
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
-    // Mueve el foco al diálogo para que el teclado no quede detrás.
-    dialogRef.current?.focus()
-
     return () => {
       document.removeEventListener('keydown', onKeyDown)
       document.body.style.overflow = previousOverflow
     }
   }, [open, onClose])
+
+  // Mueve el foco al diálogo SÓLO al abrir. Este efecto va aparte:
+  // si dependiera de `onClose` (que suele ser una función inline y
+  // cambia en cada render), robaría el foco del input en cada tecla.
+  useEffect(() => {
+    if (open) dialogRef.current?.focus()
+  }, [open])
 
   if (!open) return null
 

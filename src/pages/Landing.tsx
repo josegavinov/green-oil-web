@@ -86,6 +86,9 @@ export function Landing() {
             <a className={styles.navLink} href="#beneficios">
               Beneficios
             </a>
+            <Link className={styles.navLink} to="/reto">
+              Reto Ciudadano
+            </Link>
           </nav>
 
           <div className={styles.navActions}>
@@ -421,6 +424,7 @@ export function Landing() {
                   <a href="#como-funciona">Cómo funciona</a>
                   <a href="#impacto">Impacto</a>
                   <a href="#beneficios">Beneficios</a>
+                  <Link to="/reto">Reto Ciudadano</Link>
                 </div>
               </div>
               <div>

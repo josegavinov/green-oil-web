@@ -8,6 +8,7 @@ import {
   Trophy,
   Truck,
   UserRound,
+  Users,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import type { Role } from '@/types'
@@ -47,6 +48,7 @@ const CITY_NAV: NavItem[] = [
   { to: '/municipio/recompensas', label: 'Recompensas', icon: Gift },
   { to: '/municipio/rutas', label: 'Rutas', icon: Route },
   { to: '/municipio/mapa', label: 'Mapa', icon: Map },
+  { to: '/municipio/reto', label: 'Reto Ciudadano', icon: Users },
 ]
 
 export function navFor(role: Role): NavItem[] {

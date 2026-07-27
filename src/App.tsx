@@ -56,6 +56,20 @@ const CityRoutes = lazy(() =>
 const CityMap = lazy(() =>
   import('@/pages/city/CityMap').then((m) => ({ default: m.CityMap })),
 )
+const CityReto = lazy(() =>
+  import('@/pages/city/CityReto').then((m) => ({ default: m.CityReto })),
+)
+
+/* Reto Ciudadano: páginas públicas, sin sesión. Los participantes
+   llegan escaneando un QR en la feria desde su propio teléfono. */
+const RetoRanking = lazy(() =>
+  import('@/pages/reto/RetoRanking').then((m) => ({ default: m.RetoRanking })),
+)
+const RetoRegister = lazy(() =>
+  import('@/pages/reto/RetoRegister').then((m) => ({
+    default: m.RetoRegister,
+  })),
+)
 
 export function App() {
   return (
@@ -67,6 +81,8 @@ export function App() {
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Register />} />
+          <Route path="/reto" element={<RetoRanking />} />
+          <Route path="/reto/registro" element={<RetoRegister />} />
 
           {/* ---------- Rol: restaurante ---------- */}
           <Route
@@ -100,6 +116,7 @@ export function App() {
             <Route path="recompensas" element={<CityRewards />} />
             <Route path="rutas" element={<CityRoutes />} />
             <Route path="mapa" element={<CityMap />} />
+            <Route path="reto" element={<CityReto />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />

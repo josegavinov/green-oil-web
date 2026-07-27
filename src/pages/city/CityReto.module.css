@@ -1,0 +1,87 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.search {
+  flex: 1;
+  max-width: 340px;
+}
+
+.name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.muted {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ---------- Entregas anunciadas ---------- */
+
+.pledgeRows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pledgeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.pledgeRow:last-child {
+  border-bottom: none;
+}
+
+.pledgeIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.pledgeInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  .pledgeRow {
+    padding-inline: var(--space-4);
+  }
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.modalHint {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+
+@media (max-width: 560px) {
+  .toolbar {
+    padding-inline: var(--space-4);
+  }
+}
